@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05T03:46:59Z",
+  "updatedAt": "2026-12-05T05:05:24Z",
   "states": {
     "DC": {
       "state": "DC",
@@ -9,8 +9,10 @@
       "path": "fee-schedules/dc.json",
       "sourceUrl": "https://dds.dc.gov/publication/idd-waiver-rates",
       "sourceFile": "2026 IDD and IFS Waiver Rates Effective July 1 2026 Updated 8.10.2026.xlsx",
-      "rateCount": 486,
-      "lastUpdated": "2026-12-05T03:46:59Z"
+      "rateCount": 496,
+      "contentHash": "8aa96fceb826af6fc26caed8d890f1ba89a15ff23697f8ba8f04b4389991898f",
+      "updatedAt": "2026-12-05T05:05:24Z",
+      "lastUpdated": "2026-12-05T05:05:24Z"
     }
   }
 }

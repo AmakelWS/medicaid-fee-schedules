@@ -1,12 +1,14 @@
-"""Shared configuration, normalization, validation, and diff utilities."""
+"""Shared configuration, normalization, historical merge, hashing, validation, and diff utilities."""
 
 from __future__ import annotations
 
+import calendar
+import hashlib
 import json
 import math
 import re
 from dataclasses import dataclass
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -16,9 +18,11 @@ DOCS_DIR = REPO_ROOT / "docs"
 INDEX_PATH = DOCS_DIR / "index.json"
 
 SCHEMA_VERSION = 1
+RETENTION_MONTHS = 24
 USER_AGENT = "medicaid-fee-schedules-bot/1.0 (+https://github.com/medicaid-fee-schedules)"
 
 _DATE_RE = re.compile(r"^\d{2}/\d{2}/\d{4}$")
+_SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 _CODE_RE = re.compile(r"^[A-Z0-9]{5}$")
 _MOD_RE = re.compile(r"^[A-Z0-9]{2}$")
 _CONCAT_CODE_RE = re.compile(r"^([A-Z0-9]{5})([A-Z0-9]{2,})$")
@@ -34,14 +38,29 @@ _UNIT_MAP = {
     "30 mins": "30 min",
     "30 min": "30 min",
     "per visit/15 minutes": "Per Visit/15 min",
-    "one day": "Daily",
-    "daily": "Daily",
-    "per day": "Daily",
+    "1 hour": "hour",
+    "one hour": "hour",
+    "hour": "hour",
+    "hourly": "hour",
+    "per hour": "hour",
+    "one day": "day",
+    "1 day": "day",
+    "daily": "day",
+    "per day": "day",
+    "day": "day",
+    "monthly": "month",
+    "per month": "month",
+    "one month": "month",
+    "1 month": "month",
+    "month": "month",
+    "1 unit": "unit",
+    "one unit": "unit",
+    "per unit": "unit",
+    "unit": "unit",
     "one service": "One Service",
     "one assessment": "One Assessment",
     "one assessment/mo": "One Assessment/Mo",
     "one installation": "One Installation",
-    "monthly": "Monthly",
 }
 
 _MONTH_NAMES = {
@@ -83,6 +102,11 @@ def utc_now_iso() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def utc_today() -> date:
+    """Return current UTC date."""
+    return datetime.now(timezone.utc).date()
+
+
 def normalize_whitespace(value: Any) -> str:
     """Collapse all whitespace (including NBSP and newlines) to single spaces."""
     if value is None:
@@ -91,27 +115,31 @@ def normalize_whitespace(value: Any) -> str:
     return " ".join(text.split())
 
 
+def normalize_modifiers(raw: Any) -> str:
+    """Normalize modifiers: uppercase, split on commas/spaces/slashes/hyphens, join with single space."""
+    text = normalize_whitespace(raw).upper()
+    if not text:
+        return ""
+    tokens = [tok.strip() for tok in re.split(r"[,/\s\-]+", text) if tok.strip()]
+    return " ".join(tokens)
+
+
 def parse_procedure_code_and_modifiers(raw: Any) -> tuple[str, str] | None:
     """Parse a raw procedure code cell into (code, modifiers).
 
     Handles:
-    - Standard space-separated codes and modifiers (e.g., 'T2033 U1 TE')
+    - Standard space/comma/slash/hyphen-separated codes and modifiers (e.g., 'T2033 U1, TE')
     - Non-breaking spaces and extra whitespace
     - Concatenated 5-char code + 2-char modifier(s) (e.g., 'G0152U1' -> ('G0152', 'U1'))
-    - Hyphenated modifiers (e.g., 'G0153 U2-UP GT' -> ('G0153', 'U2 UP GT'))
+    - Hyphenated/slashed modifiers (e.g., 'G0153 U2-UP/GT' -> ('G0153', 'U2 UP GT'))
 
     Returns None if the cell does not contain a valid 5-character HCPCS/CPT code.
     """
-    cleaned = normalize_whitespace(raw).upper()
+    cleaned = normalize_modifiers(raw)
     if not cleaned:
         return None
 
-    # Replace hyphens separating modifier tokens (e.g., 'U2-UP') with spaces.
-    cleaned = re.sub(r"\s*-\s*", " ", cleaned)
     tokens = cleaned.split()
-    if not tokens:
-        return None
-
     first = tokens[0]
     rest = tokens[1:]
 
@@ -132,7 +160,7 @@ def parse_procedure_code_and_modifiers(raw: Any) -> tuple[str, str] | None:
 
 
 def normalize_unit_type(raw: Any) -> str:
-    """Normalize billable unit strings into concise, consistent labels."""
+    """Normalize billable unit strings into concise, consistent labels (or '' if unspecified)."""
     cleaned = normalize_whitespace(raw)
     if not cleaned:
         return ""
@@ -167,6 +195,23 @@ def format_mmddyyyy(dt: date | datetime) -> str:
     return dt.strftime("%m/%d/%Y")
 
 
+def parse_mmddyyyy(value: str) -> date:
+    """Parse a strict MM/DD/YYYY string into a date object."""
+    if not isinstance(value, str) or not _DATE_RE.match(value):
+        raise ValueError(f"Invalid MM/DD/YYYY date: {value!r}")
+    month, day, year = (int(part) for part in value.split("/"))
+    return date(year, month, day)
+
+
+def subtract_months(dt: date, months: int) -> date:
+    """Subtract a number of calendar months from a date, clamping day to month end."""
+    total_months = dt.year * 12 + (dt.month - 1) - months
+    year = total_months // 12
+    month = (total_months % 12) + 1
+    day = min(dt.day, calendar.monthrange(year, month)[1])
+    return date(year, month, day)
+
+
 def parse_date_from_header(header: Any) -> date | None:
     """Extract an effective date from a column header string.
 
@@ -199,16 +244,135 @@ def parse_date_from_header(header: Any) -> date | None:
     return None
 
 
+def _effective_start_sort_key(value: Any) -> tuple[int, int, int, str]:
+    text = str(value or "")
+    if _DATE_RE.match(text):
+        dt = parse_mmddyyyy(text)
+        return (dt.year, dt.month, dt.day, text)
+    return (9999, 12, 31, text)
+
+
 def sort_rates(rates: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    """Deterministically sort rate rows by (code, modifiers, effectiveStart)."""
+    """Deterministically sort rate rows by (code, modifiers, chronological effectiveStart, description, rate)."""
     return sorted(
         rates,
         key=lambda r: (
             str(r.get("code", "")),
             str(r.get("modifiers", "")),
-            str(r.get("effectiveStart", "")),
+            _effective_start_sort_key(r.get("effectiveStart", "")),
+            str(r.get("description", "")),
+            float(r.get("rate", 0.0)),
         ),
     )
+
+
+def compute_content_hash(rates: list[dict[str, Any]]) -> str:
+    """Compute a deterministic SHA-256 hex digest of the canonically sorted rates array."""
+    canonical = sort_rates(rates)
+    encoded = json.dumps(
+        canonical,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+    ).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def merge_historical_rates(
+    existing_rates: list[dict[str, Any]] | None,
+    new_rates: list[dict[str, Any]],
+    as_of: date | None = None,
+    retention_months: int = RETENTION_MONTHS,
+) -> list[dict[str, Any]]:
+    """Merge newly parsed rates with existing rates while preserving historical periods.
+
+    Rules:
+    - Groups rows by tier identity: (code, modifiers, description).
+    - Keeps prior historical periods instead of erasing them.
+    - If an existing open-ended row (effectiveEnd == "") is superseded by a newer
+      effectiveStart with a different rate, automatically closes the old row's
+      effectiveEnd to 1 day before the new row's effectiveStart (MM/DD/YYYY).
+    - If a newer row has the exact same rate as an existing open-ended row, keeps
+      the earlier effectiveStart open-ended to preserve continuous coverage.
+    - Prunes closed historical rows whose effectiveEnd is older than `retention_months`
+      (default 24 months) before `as_of` (default today UTC).
+    """
+    ref_date = as_of or utc_today()
+    cutoff = subtract_months(ref_date, retention_months)
+
+    if not existing_rates:
+        merged_all = [dict(r) for r in new_rates]
+    else:
+        existing_by_tier: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
+        for row in existing_rates:
+            tier_key = (row["code"], row["modifiers"], row["description"])
+            existing_by_tier.setdefault(tier_key, []).append(dict(row))
+
+        new_by_tier: dict[tuple[str, str, str], list[dict[str, Any]]] = {}
+        for row in new_rates:
+            tier_key = (row["code"], row["modifiers"], row["description"])
+            new_by_tier.setdefault(tier_key, []).append(dict(row))
+
+        merged_all = []
+        all_tiers = set(existing_by_tier.keys()) | set(new_by_tier.keys())
+
+        for tier_key in all_tiers:
+            old_rows = existing_by_tier.get(tier_key, [])
+            fresh_rows = new_by_tier.get(tier_key, [])
+
+            if not old_rows:
+                merged_all.extend(fresh_rows)
+                continue
+            if not fresh_rows:
+                merged_all.extend(old_rows)
+                continue
+
+            # Index by effectiveStart; fresh rows update matching start dates.
+            by_start: dict[date, dict[str, Any]] = {}
+            for r in old_rows:
+                by_start[parse_mmddyyyy(r["effectiveStart"])] = dict(r)
+
+            for r in sorted(fresh_rows, key=lambda x: parse_mmddyyyy(x["effectiveStart"])):
+                new_start = parse_mmddyyyy(r["effectiveStart"])
+                if new_start in by_start:
+                    by_start[new_start] = dict(r)
+                    continue
+
+                # Check if an earlier open-ended row is superseded by this newer start date.
+                earlier_open = [
+                    (dt, row)
+                    for dt, row in by_start.items()
+                    if dt < new_start and row.get("effectiveEnd", "") == ""
+                ]
+                if earlier_open:
+                    prev_start, prev_row = max(earlier_open, key=lambda item: item[0])
+                    if prev_row["rate"] != r["rate"]:
+                        prev_row["effectiveEnd"] = format_mmddyyyy(new_start - timedelta(days=1))
+                        by_start[prev_start] = prev_row
+                        by_start[new_start] = dict(r)
+                    else:
+                        # Same rate continues uninterrupted from earlier start; keep open-ended
+                        # (or adopt new effectiveEnd if the new row itself is closed).
+                        if r.get("effectiveEnd", ""):
+                            prev_row["effectiveEnd"] = r["effectiveEnd"]
+                        prev_row["unitType"] = r["unitType"]
+                        by_start[prev_start] = prev_row
+                else:
+                    by_start[new_start] = dict(r)
+
+            merged_all.extend(by_start.values())
+
+    # Prune closed historical rows older than the 24-month retention cutoff.
+    retained: list[dict[str, Any]] = []
+    for row in merged_all:
+        eff_end = row.get("effectiveEnd", "")
+        if not eff_end:
+            retained.append(row)
+        else:
+            if parse_mmddyyyy(eff_end) >= cutoff:
+                retained.append(row)
+
+    return sort_rates(retained)
 
 
 def validate_schedule(payload: dict[str, Any]) -> None:
@@ -227,6 +391,16 @@ def validate_schedule(payload: dict[str, Any]) -> None:
     rates = payload.get("rates")
     if not isinstance(rates, list) or len(rates) == 0:
         raise ValueError("Parsed 'rates' array must be a non-empty list")
+
+    content_hash = payload.get("contentHash")
+    if not isinstance(content_hash, str) or not _SHA256_RE.match(content_hash):
+        raise ValueError(f"Missing or invalid SHA-256 contentHash: {content_hash!r}")
+
+    expected_hash = compute_content_hash(rates)
+    if content_hash != expected_hash:
+        raise ValueError(
+            f"contentHash mismatch: expected {expected_hash}, got {content_hash}"
+        )
 
     required_keys = {
         "code",
@@ -251,7 +425,7 @@ def validate_schedule(payload: dict[str, Any]) -> None:
             raise ValueError(f"Rate row {idx} has invalid code: {code!r}")
 
         modifiers = row["modifiers"]
-        if not isinstance(modifiers, str) or modifiers != modifiers.strip().upper():
+        if not isinstance(modifiers, str) or modifiers != normalize_modifiers(modifiers):
             raise ValueError(f"Rate row {idx} has invalid modifiers: {modifiers!r}")
 
         description = row["description"]
@@ -267,16 +441,29 @@ def validate_schedule(payload: dict[str, Any]) -> None:
             raise ValueError(f"Rate row {idx} rate is not rounded to 2 decimals: {rate!r}")
 
         unit_type = row["unitType"]
-        if not isinstance(unit_type, str) or not unit_type.strip():
-            raise ValueError(f"Rate row {idx} has empty unitType")
+        if not isinstance(unit_type, str):
+            raise ValueError(f"Rate row {idx} has non-string unitType: {unit_type!r}")
 
         eff_start = row["effectiveStart"]
-        if not isinstance(eff_start, str) or not _DATE_RE.match(eff_start):
-            raise ValueError(f"Rate row {idx} has invalid effectiveStart: {eff_start!r}")
+        try:
+            start_dt = parse_mmddyyyy(eff_start)
+        except ValueError as exc:
+            raise ValueError(f"Rate row {idx} has invalid effectiveStart: {eff_start!r}") from exc
 
         eff_end = row["effectiveEnd"]
-        if not isinstance(eff_end, str) or (eff_end != "" and not _DATE_RE.match(eff_end)):
+        if not isinstance(eff_end, str):
             raise ValueError(f"Rate row {idx} has invalid effectiveEnd: {eff_end!r}")
+        if eff_end != "":
+            try:
+                end_dt = parse_mmddyyyy(eff_end)
+            except ValueError as exc:
+                raise ValueError(
+                    f"Rate row {idx} has invalid effectiveEnd: {eff_end!r}"
+                ) from exc
+            if end_dt < start_dt:
+                raise ValueError(
+                    f"Rate row {idx} effectiveEnd ({eff_end}) precedes effectiveStart ({eff_start})"
+                )
 
 
 @dataclass(frozen=True)
@@ -294,17 +481,18 @@ class DiffResult:
         return self.added + self.removed + self.modified
 
 
-def _rate_key(row: dict[str, Any]) -> tuple[str, str, str]:
-    return (row["code"], row["modifiers"], row["effectiveStart"])
+def _rate_key(row: dict[str, Any]) -> tuple[str, str, str, str]:
+    return (row["code"], row["modifiers"], row["description"], row["effectiveStart"])
 
 
 def compute_schedule_diff(
     existing: dict[str, Any] | None,
     candidate: dict[str, Any],
 ) -> DiffResult:
-    """Compare existing and candidate schedules, ignoring updatedAt.
+    """Compare existing and candidate schedules using contentHash and sourceFile.
 
-    A schedule is considered changed only if `rates` or `sourceFile` changed.
+    Ignores updatedAt. A schedule is considered changed only if `contentHash`
+    (or rates if legacy file lacks contentHash) or `sourceFile` changed.
     """
     if existing is None:
         return DiffResult(
@@ -317,9 +505,12 @@ def compute_schedule_diff(
 
     old_rates = existing.get("rates", [])
     new_rates = candidate.get("rates", [])
+    old_hash = existing.get("contentHash")
+    new_hash = candidate.get("contentHash") or compute_content_hash(new_rates)
     source_file_changed = existing.get("sourceFile") != candidate.get("sourceFile")
+    hash_changed = (old_hash != new_hash) if old_hash else True
 
-    if old_rates == new_rates and not source_file_changed:
+    if not hash_changed and not source_file_changed:
         return DiffResult(
             changed=False,
             added=0,

@@ -25,9 +25,11 @@ from scripts.common import (
     INDEX_PATH,
     SCHEMA_VERSION,
     DiffResult,
+    compute_content_hash,
     compute_schedule_diff,
     load_json_if_exists,
     load_sources,
+    merge_historical_rates,
     utc_now_iso,
     validate_schedule,
     write_json,
@@ -115,23 +117,31 @@ def run_all(
 
         module = importlib.import_module(f"scripts.states.{converter_name}")
         candidate, stats = module.fetch_and_parse(cfg)
-        validate_schedule(candidate)
 
         existing = load_json_if_exists(output_path)
+        merged_rates = merge_historical_rates(
+            existing.get("rates") if existing else None,
+            candidate["rates"],
+        )
+        candidate["rates"] = merged_rates
+        candidate["contentHash"] = compute_content_hash(merged_rates)
+        validate_schedule(candidate)
+
         diff = compute_schedule_diff(existing, candidate)
         is_initial = existing is None
 
         print(f"  Source File: {candidate['sourceFile']}")
         print(
-            f"  Parsed     : {stats['totalRows']} rate entries "
+            f"  Parsed     : {len(merged_rates)} total rate entries "
             f"({stats['uniqueCodes']} unique codes, "
             f"{stats['uniqueCodeModifierPairs']} code+modifier pairs)"
         )
-        print(f"  Effective  : {', '.join(stats['effectiveDates'])}")
+        print(f"  Effective  : {', '.join(sorted({r['effectiveStart'] for r in merged_rates}))}")
+        print(f"  ContentHash: {candidate['contentHash'][:12]}...")
         print(
             f"  Skipped    : {stats['skippedNonCode']} non-code rows, "
             f"{stats['skippedNonNumeric']} non-numeric/cap rows, "
-            f"{stats['skippedDuplicates']} duplicate keys"
+            f"{stats['skippedDuplicates']} exact duplicate rows"
         )
 
         if diff.changed:
@@ -157,6 +167,8 @@ def run_all(
             "sourceUrl": effective_payload["sourceUrl"],
             "sourceFile": effective_payload["sourceFile"],
             "rateCount": len(effective_payload["rates"]),
+            "contentHash": effective_payload["contentHash"],
+            "updatedAt": effective_payload["updatedAt"],
             "lastUpdated": effective_payload["updatedAt"],
         }
 

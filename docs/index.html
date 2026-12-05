@@ -464,7 +464,7 @@
                 <h2 class="card-program">${escapeHtml(s.program)}</h2>
                 <div class="card-meta">
                   <div><strong>Source file:</strong> ${escapeHtml(s.sourceFile)}</div>
-                  <div><strong>Last updated:</strong> ${escapeHtml(formatDateTime(s.lastUpdated))}</div>
+                  <div><strong>Last updated:</strong> ${escapeHtml(formatDateTime(s.updatedAt || s.lastUpdated))}</div>
                 </div>
                 <div class="card-actions">
                   <a class="btn btn-primary" href="?state=${encodeURIComponent(s.state)}">Search Rates</a>
@@ -510,7 +510,7 @@
 
       const allRates = schedule.rates || [];
       const currentCount = allRates.filter((r) => !r.effectiveEnd).length;
-      const units = Array.from(new Set(allRates.map((r) => r.unitType))).sort();
+      const units = Array.from(new Set(allRates.map((r) => r.unitType).filter(Boolean))).sort();
 
       const params = new URLSearchParams(window.location.search);
       let query = params.get("q") || "";
@@ -532,6 +532,7 @@
           <div class="meta-strip">
             <span><strong>Source file:</strong> ${escapeHtml(schedule.sourceFile)}</span>
             <span><strong>Updated:</strong> ${escapeHtml(formatDateTime(schedule.updatedAt))}</span>
+            ${schedule.contentHash ? `<span><strong>Hash:</strong> <code class="mono">${escapeHtml(schedule.contentHash.slice(0, 12))}</code></span>` : ""}
           </div>
         </header>
 
@@ -643,7 +644,7 @@
                 <td class="nowrap">${renderModifiers(r.modifiers)}</td>
                 <td>${escapeHtml(r.description)}</td>
                 <td class="rate-cell">${formatRate(r.rate)}</td>
-                <td class="nowrap">${escapeHtml(r.unitType)}</td>
+                <td class="nowrap">${r.unitType ? escapeHtml(r.unitType) : '<span style="color:var(--text-muted)">—</span>'}</td>
                 <td class="nowrap">${effText}</td>
               </tr>
             `;

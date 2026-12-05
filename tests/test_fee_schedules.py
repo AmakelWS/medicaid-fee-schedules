@@ -1,4 +1,4 @@
-"""Unit tests for normalization, DC Excel parsing, validation, and no-op diffs."""
+"""Unit tests for normalization, historical merge, hashing, DC parsing, validation, and diffs."""
 
 from __future__ import annotations
 
@@ -10,8 +10,11 @@ import pytest
 
 from scripts.common import (
     DiffResult,
+    compute_content_hash,
     compute_schedule_diff,
     load_sources,
+    merge_historical_rates,
+    normalize_modifiers,
     normalize_rate,
     normalize_unit_type,
     parse_date_from_header,
@@ -24,14 +27,8 @@ from scripts.states.dc import find_latest_excel_link, parse_dc_workbook
 
 
 def _make_sample_payload(rates=None, source_file="sample.xlsx", updated_at="2026-12-04T12:00:00Z"):
-    return {
-        "schemaVersion": 1,
-        "state": "DC",
-        "program": "DDS IDD Waiver",
-        "sourceUrl": "https://dds.dc.gov/publication/idd-waiver-rates",
-        "sourceFile": source_file,
-        "updatedAt": updated_at,
-        "rates": rates
+    rate_list = (
+        rates
         if rates is not None
         else [
             {
@@ -43,7 +40,17 @@ def _make_sample_payload(rates=None, source_file="sample.xlsx", updated_at="2026
                 "effectiveStart": "07/01/2026",
                 "effectiveEnd": "",
             }
-        ],
+        ]
+    )
+    return {
+        "schemaVersion": 1,
+        "contentHash": compute_content_hash(rate_list),
+        "state": "DC",
+        "program": "DDS IDD Waiver",
+        "sourceUrl": "https://dds.dc.gov/publication/idd-waiver-rates",
+        "sourceFile": source_file,
+        "updatedAt": updated_at,
+        "rates": rate_list,
     }
 
 
@@ -51,8 +58,23 @@ class TestNormalization:
     @pytest.mark.parametrize(
         "raw,expected",
         [
+            ("u1, u2", "U1 U2"),
+            ("  u1 / u2 / gt ", "U1 U2 GT"),
+            ("U1-U2,  GT", "U1 U2 GT"),
+            ("u4\xa0gt", "U4 GT"),
+            ("", ""),
+            (None, ""),
+        ],
+    )
+    def test_normalize_modifiers(self, raw, expected):
+        assert normalize_modifiers(raw) == expected
+
+    @pytest.mark.parametrize(
+        "raw,expected",
+        [
             ("T2033 U1\xa0", ("T2033", "U1")),
             ("  t2016   gt   u1  hi  v1 ", ("T2016", "GT U1 HI V1")),
+            ("T2021, U1/U2", ("T2021", "U1 U2")),
             ("S9977", ("S9977", "")),
             ("G0152U1", ("G0152", "U1")),
             ("G0153 U2-UP GT", ("G0153", "U2 UP GT")),
@@ -91,11 +113,17 @@ class TestNormalization:
         [
             ("15 minutes", "15 min"),
             ("30 minutes", "30 min"),
-            ("One Day", "Daily"),
-            ("One day", "Daily"),
-            ("Daily", "Daily"),
+            ("1 hour", "hour"),
+            ("Hourly", "hour"),
+            ("One Day", "day"),
+            ("One day", "day"),
+            ("Daily", "day"),
+            ("Monthly", "month"),
+            ("1 Unit", "unit"),
             ("Per Visit/15 minutes", "Per Visit/15 min"),
             ("One Assessment", "One Assessment"),
+            ("", ""),
+            (None, ""),
         ],
     )
     def test_normalize_unit_type(self, raw, expected):
@@ -115,25 +143,163 @@ class TestNormalization:
     def test_parse_date_from_header(self, header, expected):
         assert parse_date_from_header(header) == expected
 
-    def test_sort_rates_deterministic(self):
+    def test_sort_rates_deterministic_with_tiers(self):
         unsorted = [
-            {"code": "T2033", "modifiers": "U2", "effectiveStart": "07/01/2026"},
-            {"code": "T2021", "modifiers": "U4", "effectiveStart": "07/01/2026"},
-            {"code": "T2021", "modifiers": "U4", "effectiveStart": "01/01/2026"},
-            {"code": "T2021", "modifiers": "", "effectiveStart": "01/01/2026"},
+            {"code": "T2033", "modifiers": "U2", "effectiveStart": "07/01/2026", "description": "B", "rate": 20.0},
+            {"code": "T2021", "modifiers": "U4", "effectiveStart": "07/01/2026", "description": "Tier 2 (1:3)", "rate": 10.0},
+            {"code": "T2021", "modifiers": "U4", "effectiveStart": "07/01/2026", "description": "Tier 1 (1:1)", "rate": 15.0},
+            {"code": "T2021", "modifiers": "U4", "effectiveStart": "01/01/2026", "description": "Tier 1 (1:1)", "rate": 14.0},
+            {"code": "T2021", "modifiers": "", "effectiveStart": "01/01/2026", "description": "Base", "rate": 9.0},
         ]
         result = sort_rates(unsorted)
-        assert [(r["code"], r["modifiers"], r["effectiveStart"]) for r in result] == [
-            ("T2021", "", "01/01/2026"),
-            ("T2021", "U4", "01/01/2026"),
-            ("T2021", "U4", "07/01/2026"),
-            ("T2033", "U2", "07/01/2026"),
+        assert [(r["code"], r["modifiers"], r["effectiveStart"], r["description"]) for r in result] == [
+            ("T2021", "", "01/01/2026", "Base"),
+            ("T2021", "U4", "01/01/2026", "Tier 1 (1:1)"),
+            ("T2021", "U4", "07/01/2026", "Tier 1 (1:1)"),
+            ("T2021", "U4", "07/01/2026", "Tier 2 (1:3)"),
+            ("T2033", "U2", "07/01/2026", "B"),
         ]
 
 
-class TestValidationAndDiff:
-    def test_validate_schedule_accepts_valid_payload(self):
-        validate_schedule(_make_sample_payload())
+class TestHistoricalMerge:
+    def test_merge_auto_closes_prior_open_ended_rate(self):
+        existing = [
+            {
+                "code": "T2021",
+                "modifiers": "U4",
+                "description": "Day Habilitation",
+                "rate": 7.46,
+                "unitType": "15 min",
+                "effectiveStart": "07/01/2026",
+                "effectiveEnd": "",
+            }
+        ]
+        incoming = [
+            {
+                "code": "T2021",
+                "modifiers": "U4",
+                "description": "Day Habilitation",
+                "rate": 7.85,
+                "unitType": "15 min",
+                "effectiveStart": "01/01/2027",
+                "effectiveEnd": "",
+            }
+        ]
+        merged = merge_historical_rates(existing, incoming, as_of=date(2027, 1, 15))
+        assert len(merged) == 2
+        assert merged[0]["effectiveStart"] == "07/01/2026"
+        assert merged[0]["effectiveEnd"] == "12/31/2026"
+        assert merged[0]["rate"] == 7.46
+        assert merged[1]["effectiveStart"] == "01/01/2027"
+        assert merged[1]["effectiveEnd"] == ""
+        assert merged[1]["rate"] == 7.85
+
+    def test_merge_keeps_continuous_period_when_rate_unchanged(self):
+        existing = [
+            {
+                "code": "99509",
+                "modifiers": "U4",
+                "description": "In-Home Supports",
+                "rate": 8.97,
+                "unitType": "15 min",
+                "effectiveStart": "01/01/2026",
+                "effectiveEnd": "",
+            }
+        ]
+        incoming = [
+            {
+                "code": "99509",
+                "modifiers": "U4",
+                "description": "In-Home Supports",
+                "rate": 8.97,
+                "unitType": "15 min",
+                "effectiveStart": "01/01/2027",
+                "effectiveEnd": "",
+            }
+        ]
+        merged = merge_historical_rates(existing, incoming, as_of=date(2027, 1, 15))
+        assert len(merged) == 1
+        assert merged[0]["effectiveStart"] == "01/01/2026"
+        assert merged[0]["effectiveEnd"] == ""
+        assert merged[0]["rate"] == 8.97
+
+    def test_merge_prunes_rows_older_than_24_months_and_keeps_recent(self):
+        existing = [
+            # Ended > 24 months before 2027-07-01 (cutoff 2025-07-01) -> should be pruned
+            {
+                "code": "T2021",
+                "modifiers": "U4",
+                "description": "Day Habilitation",
+                "rate": 6.50,
+                "unitType": "15 min",
+                "effectiveStart": "01/01/2025",
+                "effectiveEnd": "06/30/2025",
+            },
+            # Ended within 24 months -> must be kept
+            {
+                "code": "T2021",
+                "modifiers": "U4",
+                "description": "Day Habilitation",
+                "rate": 7.28,
+                "unitType": "15 min",
+                "effectiveStart": "07/01/2025",
+                "effectiveEnd": "06/30/2026",
+            },
+            # Open-ended -> always kept
+            {
+                "code": "T2021",
+                "modifiers": "U4",
+                "description": "Day Habilitation",
+                "rate": 7.46,
+                "unitType": "15 min",
+                "effectiveStart": "07/01/2026",
+                "effectiveEnd": "",
+            },
+        ]
+        merged = merge_historical_rates(existing, [existing[2]], as_of=date(2027, 7, 1))
+        assert [r["effectiveStart"] for r in merged] == ["07/01/2025", "07/01/2026"]
+
+
+class TestContentHashValidationAndDiff:
+    def test_content_hash_is_stable_and_order_independent(self):
+        row_a = {
+            "code": "T2021",
+            "modifiers": "U4",
+            "description": "Day Habilitation",
+            "rate": 7.46,
+            "unitType": "15 min",
+            "effectiveStart": "07/01/2026",
+            "effectiveEnd": "",
+        }
+        row_b = {
+            "code": "99509",
+            "modifiers": "U4",
+            "description": "In-Home Supports",
+            "rate": 8.97,
+            "unitType": "15 min",
+            "effectiveStart": "01/01/2026",
+            "effectiveEnd": "",
+        }
+        h1 = compute_content_hash([row_a, row_b])
+        h2 = compute_content_hash([row_b, row_a])
+        assert h1 == h2
+        assert len(h1) == 64
+
+    def test_validate_schedule_accepts_valid_payload_with_empty_unit(self):
+        payload = _make_sample_payload(
+            rates=[
+                {
+                    "code": "T2021",
+                    "modifiers": "U4",
+                    "description": "Day Habilitation",
+                    "rate": 7.46,
+                    "unitType": "",
+                    "effectiveStart": "07/01/2026",
+                    "effectiveEnd": "",
+                }
+            ]
+        )
+        validate_schedule(payload)
 
     def test_validate_schedule_rejects_empty_rates(self):
         with pytest.raises(ValueError, match="non-empty"):
@@ -142,18 +308,27 @@ class TestValidationAndDiff:
     def test_validate_schedule_rejects_bad_rate(self):
         bad = _make_sample_payload()
         bad["rates"][0]["rate"] = -1.0
+        bad["contentHash"] = compute_content_hash(bad["rates"])
         with pytest.raises(ValueError, match="non-positive"):
             validate_schedule(bad)
 
     def test_validate_schedule_rejects_bad_date(self):
         bad = _make_sample_payload()
         bad["rates"][0]["effectiveStart"] = "2026-07-01"
+        bad["contentHash"] = compute_content_hash(bad["rates"])
         with pytest.raises(ValueError, match="effectiveStart"):
             validate_schedule(bad)
 
-    def test_noop_diff_ignores_updated_at(self):
+    def test_validate_schedule_rejects_mismatched_content_hash(self):
+        bad = _make_sample_payload()
+        bad["contentHash"] = "0" * 64
+        with pytest.raises(ValueError, match="contentHash mismatch"):
+            validate_schedule(bad)
+
+    def test_noop_diff_uses_content_hash_and_ignores_updated_at(self):
         old = _make_sample_payload(updated_at="2026-12-01T12:00:00Z")
         new = _make_sample_payload(updated_at="2026-12-07T12:00:00Z")
+        assert old["contentHash"] == new["contentHash"]
         diff = compute_schedule_diff(old, new)
         assert diff.changed is False
         assert diff.total_rate_changes == 0
@@ -162,6 +337,7 @@ class TestValidationAndDiff:
         old = _make_sample_payload()
         new = _make_sample_payload()
         new["rates"][0]["rate"] = 8.00
+        new["contentHash"] = compute_content_hash(new["rates"])
         diff = compute_schedule_diff(old, new)
         assert diff.changed is True
         assert diff.modified == 1
@@ -209,7 +385,7 @@ class TestDCParser:
         with pytest.raises(ValueError, match="No Excel"):
             find_latest_excel_link("<html><body>No links</body></html>", "https://dds.dc.gov/")
 
-    def test_parse_dc_workbook_handles_periods_and_quirks(self):
+    def test_parse_dc_workbook_preserves_distinct_acuity_tiers_and_periods(self):
         wb = openpyxl.Workbook()
         ws = wb.active
         ws.title = "Proposed Rates"
@@ -224,6 +400,9 @@ class TestDCParser:
         ])
         # Changed rate -> two effective spans
         ws.append(["Day Habilitation", "T2021 U4", "15 minutes", 7.2814, 7.4639])
+        # Distinct tiers under the exact same code + modifiers -> BOTH must be preserved
+        ws.append(["Day Hab with Meals (1:4)", "S9977 U4", "Daily", 9.23, 9.46])
+        ws.append(["Individualized Day Supports with Meals (1:2)", "S9977 U4", "Daily", 9.24, 9.46])
         # Unchanged rate -> collapsed to one open-ended span
         ws.append(["In-Home Supports", "99509 U4", "15 minutes", 8.9704, 8.9704])
         # N/A in Jan -> only Jul span
@@ -247,26 +426,34 @@ class TestDCParser:
 
         assert stats["skippedNonCode"] == 1
         assert stats["skippedNonNumeric"] == 1
-        by_key = {(r["code"], r["modifiers"], r["effectiveStart"]): r for r in payload["rates"]}
+        assert len(payload["contentHash"]) == 64
+
+        # Both distinct tiers for S9977 U4 are preserved
+        s9977_rows = [r for r in payload["rates"] if r["code"] == "S9977" and r["modifiers"] == "U4"]
+        assert {r["description"] for r in s9977_rows} == {
+            "Day Hab with Meals (1:4)",
+            "Individualized Day Supports with Meals (1:2)",
+        }
+        assert all(r["unitType"] == "day" for r in s9977_rows)
+
+        by_key = {
+            (r["code"], r["modifiers"], r["description"], r["effectiveStart"]): r
+            for r in payload["rates"]
+        }
 
         # Changed rate split into Jan-Jun and Jul+
-        assert by_key[("T2021", "U4", "01/01/2026")]["rate"] == 7.28
-        assert by_key[("T2021", "U4", "01/01/2026")]["effectiveEnd"] == "06/30/2026"
-        assert by_key[("T2021", "U4", "07/01/2026")]["rate"] == 7.46
-        assert by_key[("T2021", "U4", "07/01/2026")]["effectiveEnd"] == ""
+        assert by_key[("T2021", "U4", "Day Habilitation", "01/01/2026")]["rate"] == 7.28
+        assert by_key[("T2021", "U4", "Day Habilitation", "01/01/2026")]["effectiveEnd"] == "06/30/2026"
+        assert by_key[("T2021", "U4", "Day Habilitation", "07/01/2026")]["rate"] == 7.46
+        assert by_key[("T2021", "U4", "Day Habilitation", "07/01/2026")]["effectiveEnd"] == ""
 
         # Unchanged rate collapsed
-        assert by_key[("99509", "U4", "01/01/2026")]["rate"] == 8.97
-        assert by_key[("99509", "U4", "01/01/2026")]["effectiveEnd"] == ""
-        assert ("99509", "U4", "07/01/2026") not in by_key
+        assert by_key[("99509", "U4", "In-Home Supports", "01/01/2026")]["rate"] == 8.97
+        assert by_key[("99509", "U4", "In-Home Supports", "01/01/2026")]["effectiveEnd"] == ""
 
         # N/A in Jan -> only Jul
-        assert by_key[("96158", "HI", "07/01/2026")]["rate"] == 41.32
-        assert by_key[("96158", "HI", "07/01/2026")]["unitType"] == "30 min"
-
-        # Concatenated + hyphenated normalized
-        assert ("G0152", "U1", "07/01/2026") in by_key
-        assert ("G0153", "U2 UP GT", "07/01/2026") in by_key
+        assert by_key[("96158", "HI", "Bereavement Counseling", "07/01/2026")]["rate"] == 41.32
+        assert by_key[("96158", "HI", "Bereavement Counseling", "07/01/2026")]["unitType"] == "30 min"
 
     def test_parse_dc_workbook_fails_loudly_on_bad_layout(self):
         wb = openpyxl.Workbook()

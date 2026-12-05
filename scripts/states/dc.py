@@ -21,6 +21,7 @@ from bs4 import BeautifulSoup
 from scripts.common import (
     SCHEMA_VERSION,
     USER_AGENT,
+    compute_content_hash,
     format_mmddyyyy,
     get_state_config,
     normalize_rate,
@@ -200,7 +201,7 @@ def parse_dc_workbook(
     rate_cols: list[tuple[date, int, str]] = col_map["rate_cols"]
 
     rates: list[dict[str, Any]] = []
-    seen_keys: set[tuple[str, str, str]] = set()
+    seen_exact: set[tuple[str, str, str, str, float]] = set()
     skipped_non_code = 0
     skipped_non_numeric = 0
     skipped_duplicates = 0
@@ -223,7 +224,7 @@ def parse_dc_workbook(
             if unit_col is not None and unit_col < len(row)
             else ""
         )
-        if not description or not unit_type:
+        if not description:
             continue
 
         dated_rates: list[tuple[date, float]] = []
@@ -238,11 +239,13 @@ def parse_dc_workbook(
             continue
 
         for eff_start, eff_end, rate_val in _collapse_rate_periods(dated_rates):
-            key = (code, modifiers, eff_start)
-            if key in seen_keys:
+            # Preserve distinct tiers/acuity levels sharing (code, modifiers, effectiveStart)
+            # when description or rate differs; only skip exact duplicates.
+            exact_key = (code, modifiers, description, eff_start, rate_val)
+            if exact_key in seen_exact:
                 skipped_duplicates += 1
                 continue
-            seen_keys.add(key)
+            seen_exact.add(exact_key)
             rates.append(
                 {
                     "code": code,
@@ -258,6 +261,7 @@ def parse_dc_workbook(
     sorted_rates = sort_rates(rates)
     payload: dict[str, Any] = {
         "schemaVersion": SCHEMA_VERSION,
+        "contentHash": compute_content_hash(sorted_rates),
         "state": "DC",
         "program": program,
         "sourceUrl": source_url,
