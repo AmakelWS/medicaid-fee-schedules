@@ -1,0 +1,12 @@
+{
+  "states": {
+    "DC": {
+      "enabled": true,
+      "state": "DC",
+      "program": "DDS IDD Waiver",
+      "sourceUrl": "https://dds.dc.gov/publication/idd-waiver-rates",
+      "converter": "dc",
+      "outputFile": "docs/fee-schedules/dc.json"
+    }
+  }
+}

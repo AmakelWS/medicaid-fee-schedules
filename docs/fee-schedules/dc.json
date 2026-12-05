@@ -1,0 +1,4384 @@
+{
+  "schemaVersion": 1,
+  "state": "DC",
+  "program": "DDS IDD Waiver",
+  "sourceUrl": "https://dds.dc.gov/publication/idd-waiver-rates",
+  "sourceFile": "2026 IDD and IFS Waiver Rates Effective July 1 2026 Updated 8.10.2026.xlsx",
+  "updatedAt": "2026-12-05T03:46:59Z",
+  "rates": [
+    {
+      "code": "96158",
+      "modifiers": "HI",
+      "description": "Bereavement Assessment and Counseling (Initial 30 minutes of service)",
+      "rate": 41.32,
+      "unitType": "30 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "96158",
+      "modifiers": "HI 22",
+      "description": "Bereavement Counseling Extended (Initial 30 minutes of service)",
+      "rate": 41.32,
+      "unitType": "30 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "96158",
+      "modifiers": "HI 22 GT",
+      "description": "Bereavement Counseling Extended (Initial 30 minutes of service)",
+      "rate": 41.32,
+      "unitType": "30 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "96158",
+      "modifiers": "HI GT",
+      "description": "Bereavement Assessment and Counseling (Initial 30 minutes of service)",
+      "rate": 41.32,
+      "unitType": "30 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "96159",
+      "modifiers": "HI",
+      "description": "Bereavement Assessment and Counseling (Conduct Assessment within first 2 hours)",
+      "rate": 20.15,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "96159",
+      "modifiers": "HI",
+      "description": "Bereavement Assessment and Counseling (Conduct Assessment within first 2 hours)",
+      "rate": 20.66,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "96159",
+      "modifiers": "HI 22",
+      "description": "Bereavement Counseling Extended",
+      "rate": 20.15,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "96159",
+      "modifiers": "HI 22",
+      "description": "Bereavement Counseling Extended",
+      "rate": 20.66,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "96159",
+      "modifiers": "HI 22 GT",
+      "description": "Bereavement Counseling Extended",
+      "rate": 20.15,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "96159",
+      "modifiers": "HI 22 GT",
+      "description": "Bereavement Counseling Extended",
+      "rate": 20.66,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "96159",
+      "modifiers": "HI GT",
+      "description": "Bereavement Assessment and Counseling (Conduct Assessment within first 2 hours)",
+      "rate": 20.15,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "96159",
+      "modifiers": "HI GT",
+      "description": "Bereavement Assessment and Counseling (Conduct Assessment within first 2 hours)",
+      "rate": 20.66,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "97124",
+      "modifiers": "U4",
+      "description": "Massage Therapy Assessment and ongoing services (Conduct Assessment within first 2 hours)",
+      "rate": 19.25,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "97124",
+      "modifiers": "U4",
+      "description": "Massage Therapy Assessment and ongoing services (Conduct Assessment within first 2 hours)",
+      "rate": 19.74,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "97124",
+      "modifiers": "U4 22",
+      "description": "Massage Therapy Extended",
+      "rate": 19.25,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "97124",
+      "modifiers": "U4 22",
+      "description": "Massage Therapy Extended",
+      "rate": 19.74,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "99349",
+      "modifiers": "U1 GT",
+      "description": "Health Assessment and Coordination Telehealth",
+      "rate": 30.0,
+      "unitType": "One Assessment/Mo",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "99509",
+      "modifiers": "U4",
+      "description": "In-Home Supports",
+      "rate": 8.97,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "99509",
+      "modifiers": "U4 22",
+      "description": "In-Home Supports Extensions",
+      "rate": 8.97,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "99509",
+      "modifiers": "U4 22 X1",
+      "description": "In-Home Supports Extensions",
+      "rate": 8.97,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "99509",
+      "modifiers": "U4 GT",
+      "description": "In-Home Supports (remote)",
+      "rate": 8.97,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "99509",
+      "modifiers": "U4 X1",
+      "description": "In-Home Supports",
+      "rate": 8.97,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "99509",
+      "modifiers": "U5",
+      "description": "High Intensity In-Home Supports",
+      "rate": 9.8,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "99509",
+      "modifiers": "U5 22",
+      "description": "High Intensity In-Home Supports extension",
+      "rate": 9.8,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0151",
+      "modifiers": "U1",
+      "description": "Physical Therapy Services Assessment",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0151",
+      "modifiers": "U1",
+      "description": "Physical Therapy Services Assessment",
+      "rate": 31.78,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0151",
+      "modifiers": "U2",
+      "description": "Physical Therapy Services On-Going",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0151",
+      "modifiers": "U2",
+      "description": "Physical Therapy Services On-Going",
+      "rate": 31.78,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0152",
+      "modifiers": "U1",
+      "description": "Occupational Therapy Assessment",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0152",
+      "modifiers": "U1",
+      "description": "Occupational Therapy Assessment",
+      "rate": 31.78,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0152",
+      "modifiers": "U1 GT",
+      "description": "Occupational Therapy Assessment",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0152",
+      "modifiers": "U1 GT",
+      "description": "Occupational Therapy Assessment",
+      "rate": 31.78,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0152",
+      "modifiers": "U2",
+      "description": "Occupational Therapy -On-Going",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0152",
+      "modifiers": "U2",
+      "description": "Occupational Therapy -On-Going",
+      "rate": 31.78,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0152",
+      "modifiers": "U2 GT",
+      "description": "Occupational Therapy -On-Going",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0152",
+      "modifiers": "U2 GT",
+      "description": "Occupational Therapy -On-Going",
+      "rate": 31.78,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0153",
+      "modifiers": "U1",
+      "description": "Speech, Hearing and Language Assessment",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0153",
+      "modifiers": "U1",
+      "description": "Speech, Hearing and Language Assessment",
+      "rate": 31.78,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0153",
+      "modifiers": "U1 GT",
+      "description": "Speech, Hearing and Language Assessment",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0153",
+      "modifiers": "U1 GT",
+      "description": "Speech, Hearing and Language Assessment",
+      "rate": 31.78,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0153",
+      "modifiers": "U2",
+      "description": "Speech, Hearing and Language Service – On-Going",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0153",
+      "modifiers": "U2",
+      "description": "Speech, Hearing and Language Service – On-Going",
+      "rate": 31.78,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0153",
+      "modifiers": "U2 GT",
+      "description": "Speech, Hearing and Language Service – On-Going",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0153",
+      "modifiers": "U2 GT",
+      "description": "Speech, Hearing and Language Service – On-Going",
+      "rate": 31.78,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0153",
+      "modifiers": "U2 UP",
+      "description": "Speech, Hearing and language service-small group",
+      "rate": 15.11,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0153",
+      "modifiers": "U2 UP",
+      "description": "Speech, Hearing and language service-small group",
+      "rate": 15.49,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0153",
+      "modifiers": "U2 UP GT",
+      "description": "Speech, Hearing and language service-small group",
+      "rate": 15.11,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0153",
+      "modifiers": "U2 UP GT",
+      "description": "Speech, Hearing and language service-small group",
+      "rate": 15.49,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U5",
+      "description": "Art Therapy",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U5",
+      "description": "Art Therapy",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U5 22",
+      "description": "Art Therapy Extension",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U5 22",
+      "description": "Art Therapy Extension",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U5 22 GT",
+      "description": "Art Therapy Extension",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U5 22 GT",
+      "description": "Art Therapy Extension",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U5 GT",
+      "description": "Art Therapy",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U5 GT",
+      "description": "Art Therapy",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U5 HQ",
+      "description": "Art Therapy Group",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U5 HQ",
+      "description": "Art Therapy Group",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U5 HQ 22",
+      "description": "Art Therapy Group Extension",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U5 HQ 22",
+      "description": "Art Therapy Group Extension",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U5 HQ 22 GT",
+      "description": "Art Therapy Group Extension",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U5 HQ 22 GT",
+      "description": "Art Therapy Group Extension",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U5 HQ GT",
+      "description": "Art Therapy Group",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U5 HQ GT",
+      "description": "Art Therapy Group",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U6",
+      "description": "Dance Therapy",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U6",
+      "description": "Dance Therapy",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U6 22",
+      "description": "Dance Therapy Extension",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U6 22",
+      "description": "Dance Therapy Extension",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U6 22 GT",
+      "description": "Dance Therapy Extension",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U6 22 GT",
+      "description": "Dance Therapy Extension",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U6 GT",
+      "description": "Dance Therapy",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U6 GT",
+      "description": "Dance Therapy",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U6 HQ",
+      "description": "Dance Therapy Group",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U6 HQ",
+      "description": "Dance Therapy Group",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U6 HQ 22",
+      "description": "Dance Therapy Group Extension",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U6 HQ 22",
+      "description": "Dance Therapy Group Extension",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U6 HQ 22 GT",
+      "description": "Dance Therapy Group Extension",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U6 HQ 22 GT",
+      "description": "Dance Therapy Group Extension",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U6 HQ GT",
+      "description": "Dance Therapy Group",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U6 HQ GT",
+      "description": "Dance Therapy Group",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U7",
+      "description": "Drama Therapy",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U7",
+      "description": "Drama Therapy",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U7 22",
+      "description": "Drama Therapy Extension",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U7 22",
+      "description": "Drama Therapy Extension",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U7 22 GT",
+      "description": "Drama Therapy Extension",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U7 22 GT",
+      "description": "Drama Therapy Extension",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U7 GT",
+      "description": "Drama Therapy",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U7 GT",
+      "description": "Drama Therapy",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U7 HQ",
+      "description": "Drama Therapy Group",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U7 HQ",
+      "description": "Drama Therapy Group",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U7 HQ 22",
+      "description": "Drama Therapy Group Extension",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U7 HQ 22",
+      "description": "Drama Therapy Group Extension",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U7 HQ 22 GT",
+      "description": "Drama Therapy Group Extension",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U7 HQ 22 GT",
+      "description": "Drama Therapy Group Extension",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U7 HQ GT",
+      "description": "Drama Therapy Group",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U7 HQ GT",
+      "description": "Drama Therapy Group",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U8",
+      "description": "Music Therapy",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U8",
+      "description": "Music Therapy",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U8 22",
+      "description": "Music Therapy Extension",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U8 22",
+      "description": "Music Therapy Extension",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U8 22 GT",
+      "description": "Music Therapy Extension",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U8 22 GT",
+      "description": "Music Therapy Extension",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U8 GT",
+      "description": "Music Therapy",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U8 GT",
+      "description": "Music Therapy",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U8 HQ",
+      "description": "Music Therapy Group",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U8 HQ",
+      "description": "Music Therapy Group",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U8 HQ 22",
+      "description": "Music Therapy Group Extension",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U8 HQ 22",
+      "description": "Music Therapy Group Extension",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U8 HQ 22 GT",
+      "description": "Music Therapy Group Extension",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U8 HQ 22 GT",
+      "description": "Music Therapy Group Extension",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U8 HQ GT",
+      "description": "Music Therapy Group",
+      "rate": 31.01,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "G0176",
+      "modifiers": "U8 HQ GT",
+      "description": "Music Therapy Group",
+      "rate": 31.79,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "G0299",
+      "modifiers": "U4",
+      "description": "Skilled Nursing Visits",
+      "rate": 18.89,
+      "unitType": "Per Visit/15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "H0025",
+      "modifiers": "U4",
+      "description": "BS Professional Services",
+      "rate": 33.41,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "H0025",
+      "modifiers": "U4",
+      "description": "BS Professional Services",
+      "rate": 34.25,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "H0025",
+      "modifiers": "U4 GT",
+      "description": "BS Professional Services",
+      "rate": 33.41,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "H0025",
+      "modifiers": "U4 GT",
+      "description": "BS Professional Services",
+      "rate": 34.25,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "H0025",
+      "modifiers": "U6",
+      "description": "BS Paraprofessional Services",
+      "rate": 24.19,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "H0025",
+      "modifiers": "U6 GT",
+      "description": "BS Paraprofessional Services",
+      "rate": 24.19,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "H0025",
+      "modifiers": "U7",
+      "description": "BS Non-Professional",
+      "rate": 9.2,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "H0025",
+      "modifiers": "U7 GT",
+      "description": "BS Non-Professional",
+      "rate": 9.2,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "H0031",
+      "modifiers": "U4",
+      "description": "BS Diagnostic Assessment",
+      "rate": 311.79,
+      "unitType": "One Assessment",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "H0031",
+      "modifiers": "U4",
+      "description": "BS Diagnostic Assessment",
+      "rate": 319.61,
+      "unitType": "One Assessment",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "H0031",
+      "modifiers": "U4 GT",
+      "description": "BS Diagnostic Assessment",
+      "rate": 311.79,
+      "unitType": "One Assessment",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "H0031",
+      "modifiers": "U4 GT",
+      "description": "BS Diagnostic Assessment",
+      "rate": 319.61,
+      "unitType": "One Assessment",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S5110",
+      "modifiers": "U4",
+      "description": "Family Training Services",
+      "rate": 22.18,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S5110",
+      "modifiers": "U4 GT",
+      "description": "Family Training Services",
+      "rate": 22.18,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S5110",
+      "modifiers": "U4 UQ",
+      "description": "Family Training (Professional Support) Small Group 1:4",
+      "rate": 7.61,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S5110",
+      "modifiers": "U4 UQ",
+      "description": "Family Training (Professional Support) Small Group 1:4",
+      "rate": 7.8,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S5110",
+      "modifiers": "U4 UQ 22",
+      "description": "Family Training (Professional Support) Small Group 1:4 Extended",
+      "rate": 7.61,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S5110",
+      "modifiers": "U4 UQ 22",
+      "description": "Family Training (Professional Support) Small Group 1:4 Extended",
+      "rate": 7.8,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S5110",
+      "modifiers": "U4 UQ 22 GT",
+      "description": "Family Training (Professional Support) Small Group 1:4 Extended",
+      "rate": 7.61,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S5110",
+      "modifiers": "U4 UQ 22 GT",
+      "description": "Family Training (Professional Support) Small Group 1:4 Extended",
+      "rate": 7.8,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S5110",
+      "modifiers": "U4 UQ GT",
+      "description": "Family Training (Professional Support) Small Group 1:4",
+      "rate": 7.61,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S5110",
+      "modifiers": "U4 UQ GT",
+      "description": "Family Training (Professional Support) Small Group 1:4",
+      "rate": 7.8,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S5111",
+      "modifiers": "U4",
+      "description": "Family Training (Peer Supports) 1:1",
+      "rate": 12.19,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S5111",
+      "modifiers": "U4 22",
+      "description": "Family Training (Peer Supports) 1:1 Extended",
+      "rate": 12.19,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S5111",
+      "modifiers": "U4 22 GT",
+      "description": "Family Training (Peer Supports) 1:1 Extended",
+      "rate": 12.19,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S5111",
+      "modifiers": "U4 GT",
+      "description": "Family Training (Peer Supports) 1:1",
+      "rate": 12.19,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S5111",
+      "modifiers": "U4 UQ",
+      "description": "Family Training (Peer Support Small Group)1:4",
+      "rate": 3.59,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S5111",
+      "modifiers": "U4 UQ GT",
+      "description": "Family Training (Peer Support Small Group)1:4",
+      "rate": 3.59,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S5115",
+      "modifiers": "U4",
+      "description": "Family Training (Non-Family)",
+      "rate": 22.18,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S5115",
+      "modifiers": "U4 GT",
+      "description": "Family Training (Non-Family)",
+      "rate": 22.18,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S5135",
+      "modifiers": "U1",
+      "description": "Companion Services Individual (1:1)",
+      "rate": 7.89,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S5135",
+      "modifiers": "U1 X1",
+      "description": "Companion Services Individual (1:1)",
+      "rate": 7.89,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S5135",
+      "modifiers": "U2",
+      "description": "Companion Services Group (1:3)",
+      "rate": 4.49,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S5135",
+      "modifiers": "U3",
+      "description": "Companion Services Group (1:2)",
+      "rate": 5.75,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S5160",
+      "modifiers": "U4",
+      "description": "Assistive Technology PERS",
+      "rate": 62.66,
+      "unitType": "One Installation",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S5160",
+      "modifiers": "U4",
+      "description": "Assistive Technology PERS",
+      "rate": 64.24,
+      "unitType": "One Installation",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S5161",
+      "modifiers": "U4",
+      "description": "Assistive Technology PERS",
+      "rate": 38.51,
+      "unitType": "Monthly",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S5161",
+      "modifiers": "U4",
+      "description": "Assistive Technology PERS",
+      "rate": 39.47,
+      "unitType": "Monthly",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S5170",
+      "modifiers": "U4",
+      "description": "Day Habilitation with Meals through third party vendor (1:4)",
+      "rate": 6.34,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S5170",
+      "modifiers": "U4",
+      "description": "Day Habilitation with Meals through third party vendor (1:4)",
+      "rate": 6.5,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9125",
+      "modifiers": "U4",
+      "description": "Daily Respite (ONLY PROVIDED OUTSIDE OF THE PERSONS HOME)",
+      "rate": 616.07,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9125",
+      "modifiers": "U4 22",
+      "description": "Daily Respite, extended",
+      "rate": 616.07,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9444",
+      "modifiers": "U4",
+      "description": "Parenting Supports (Individual) Professional",
+      "rate": 18.84,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9444",
+      "modifiers": "U4",
+      "description": "Parenting Supports (Individual) Professional",
+      "rate": 19.32,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9444",
+      "modifiers": "U4 GT",
+      "description": "Parenting Supports (Individual) Professional",
+      "rate": 18.84,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9444",
+      "modifiers": "U4 GT",
+      "description": "Parenting Supports (Individual) Professional",
+      "rate": 19.32,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9444",
+      "modifiers": "U4 HE",
+      "description": "Parenting Supports Peer (Individual) 1:1",
+      "rate": 12.19,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9444",
+      "modifiers": "U4 HE GT",
+      "description": "Parenting Supports Peer (Individual) 1:1",
+      "rate": 12.19,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9444",
+      "modifiers": "U4 UN",
+      "description": "Parenting Support - SM Group 1:2 Professional",
+      "rate": 7.61,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9444",
+      "modifiers": "U4 UN",
+      "description": "Parenting Support - SM Group 1:2 Professional",
+      "rate": 7.8,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9444",
+      "modifiers": "U4 UN GT",
+      "description": "Parenting Support - SM Group 1:2 Professional",
+      "rate": 7.61,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9444",
+      "modifiers": "U4 UN GT",
+      "description": "Parenting Support - SM Group 1:2 Professional",
+      "rate": 7.8,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9444",
+      "modifiers": "U4 UN HE",
+      "description": "Parenting Supports Peer (Small Group) 1:2",
+      "rate": 3.59,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9444",
+      "modifiers": "U4 UN HE GT",
+      "description": "Parenting Supports Peer (Small Group) 1:2",
+      "rate": 3.59,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9444",
+      "modifiers": "U4 UP",
+      "description": "Parenting Support - SM Group Peer 1:3 Professional",
+      "rate": 10.37,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9444",
+      "modifiers": "U4 UP",
+      "description": "Parenting Support - SM Group Peer 1:3 Professional",
+      "rate": 10.63,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9444",
+      "modifiers": "U4 UP GT",
+      "description": "Parenting Support - SM Group Peer 1:3 Professional",
+      "rate": 10.37,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9444",
+      "modifiers": "U4 UP GT",
+      "description": "Parenting Support - SM Group Peer 1:3 Professional",
+      "rate": 10.63,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9444",
+      "modifiers": "U4 UP HE",
+      "description": "Parenting Supports Peer (Small Group) 1:3",
+      "rate": 3.59,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9444",
+      "modifiers": "U4 UP HE GT",
+      "description": "Parenting Supports Peer (Small Group) 1:3",
+      "rate": 3.59,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9444",
+      "modifiers": "U4 UQ",
+      "description": "Parenting Support - SM Group Peer (1:4) Professional",
+      "rate": 3.05,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9444",
+      "modifiers": "U4 UQ",
+      "description": "Parenting Support - SM Group Peer (1:4) Professional",
+      "rate": 3.13,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9444",
+      "modifiers": "U4 UQ GT",
+      "description": "Parenting Support - SM Group Peer (1:4) Professional",
+      "rate": 3.05,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9444",
+      "modifiers": "U4 UQ GT",
+      "description": "Parenting Support - SM Group Peer (1:4) Professional",
+      "rate": 3.13,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9444",
+      "modifiers": "U4 UQ HE",
+      "description": "Parenting Supports Peer (Small Group) 1:4",
+      "rate": 3.59,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9444",
+      "modifiers": "U4 UQ HE GT",
+      "description": "Parenting Supports Peer (Small Group) 1:4",
+      "rate": 3.59,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9445",
+      "modifiers": "U4",
+      "description": "Healthy Relationships Education Assessment and ongoing services in IDD Waiver (Conduct Assessment within first 2 hours)- Sexuality Education in IFS Waiver",
+      "rate": 24.03,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9445",
+      "modifiers": "U4",
+      "description": "Healthy Relationships Education Assessment and ongoing services in IDD Waiver (Conduct Assessment within first 2 hours)- Sexuality Education in IFS Waiver",
+      "rate": 24.63,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9445",
+      "modifiers": "U4 22",
+      "description": "Healthy Relationships Education Extended in IDD Waiver- Sexuality Education in IFS Waiver",
+      "rate": 24.03,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9445",
+      "modifiers": "U4 22",
+      "description": "Healthy Relationships Education Extended in IDD Waiver- Sexuality Education in IFS Waiver",
+      "rate": 24.63,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9445",
+      "modifiers": "U4 22 GT",
+      "description": "Healthy Relationships Education Extended in IDD Waiver- Sexuality Education in IFS Waiver",
+      "rate": 24.03,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9445",
+      "modifiers": "U4 22 GT",
+      "description": "Healthy Relationships Education Extended in IDD Waiver- Sexuality Education in IFS Waiver",
+      "rate": 24.63,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9445",
+      "modifiers": "U4 GT",
+      "description": "Healthy Relationships Education Assessment and ongoing services in IDD Waiver (Conduct Assessment within first 2 hours)- Sexuality Education in IFS Waiver",
+      "rate": 24.03,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9445",
+      "modifiers": "U4 GT",
+      "description": "Healthy Relationships Education Assessment and ongoing services in IDD Waiver (Conduct Assessment within first 2 hours)- Sexuality Education in IFS Waiver",
+      "rate": 24.63,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9451",
+      "modifiers": "U1",
+      "description": "Fitness Small Group",
+      "rate": 13.95,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9451",
+      "modifiers": "U1",
+      "description": "Fitness Small Group",
+      "rate": 14.3,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9451",
+      "modifiers": "U1 22",
+      "description": "Fitness Small Group Extended",
+      "rate": 13.95,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9451",
+      "modifiers": "U1 22",
+      "description": "Fitness Small Group Extended",
+      "rate": 14.3,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9451",
+      "modifiers": "U1 22 GT",
+      "description": "Fitness Small Group Extended",
+      "rate": 13.95,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9451",
+      "modifiers": "U1 22 GT",
+      "description": "Fitness Small Group Extended",
+      "rate": 14.3,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9451",
+      "modifiers": "U1 GT",
+      "description": "Fitness Small Group",
+      "rate": 13.95,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9451",
+      "modifiers": "U1 GT",
+      "description": "Fitness Small Group",
+      "rate": 14.3,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9451",
+      "modifiers": "U4",
+      "description": "Fitness Trainer Assessment and ongoing services (Conduct Assessment within first 2 hours)",
+      "rate": 23.24,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9451",
+      "modifiers": "U4",
+      "description": "Fitness Trainer Assessment and ongoing services (Conduct Assessment within first 2 hours)",
+      "rate": 23.83,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9451",
+      "modifiers": "U4 22",
+      "description": "Fitness Trainer Extension",
+      "rate": 23.24,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9451",
+      "modifiers": "U4 22",
+      "description": "Fitness Trainer Extension",
+      "rate": 23.83,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9451",
+      "modifiers": "U4 22 GT",
+      "description": "Fitness Trainer Extension",
+      "rate": 23.24,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9451",
+      "modifiers": "U4 22 GT",
+      "description": "Fitness Trainer Extension",
+      "rate": 23.83,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9451",
+      "modifiers": "U4 GT",
+      "description": "Fitness Trainer Assessment and ongoing services (Conduct Assessment within first 2 hours)",
+      "rate": 23.24,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9451",
+      "modifiers": "U4 GT",
+      "description": "Fitness Trainer Assessment and ongoing services (Conduct Assessment within first 2 hours)",
+      "rate": 23.83,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9470",
+      "modifiers": "U4",
+      "description": "Nutritional Assessment and ongoing services (Conduct Assessment within first 2 hours)",
+      "rate": 20.57,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9470",
+      "modifiers": "U4",
+      "description": "Nutritional Assessment and ongoing services (Conduct Assessment within first 2 hours)",
+      "rate": 21.09,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9470",
+      "modifiers": "U4 22",
+      "description": "Nutritional Counseling Extended",
+      "rate": 20.57,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9470",
+      "modifiers": "U4 22",
+      "description": "Nutritional Counseling Extended",
+      "rate": 21.09,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9470",
+      "modifiers": "U4 22 GT",
+      "description": "Nutritional Counseling Extended",
+      "rate": 20.57,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9470",
+      "modifiers": "U4 22 GT",
+      "description": "Nutritional Counseling Extended",
+      "rate": 21.09,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9470",
+      "modifiers": "U4 GT",
+      "description": "Nutritional Assessment and ongoing services (Conduct Assessment within first 2 hours)",
+      "rate": 20.57,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9470",
+      "modifiers": "U4 GT",
+      "description": "Nutritional Assessment and ongoing services (Conduct Assessment within first 2 hours)",
+      "rate": 21.09,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9977",
+      "modifiers": "",
+      "description": "Small Group Day Habilitation with meals",
+      "rate": 9.23,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9977",
+      "modifiers": "",
+      "description": "Small Group Day Habilitation with meals",
+      "rate": 9.46,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "S9977",
+      "modifiers": "U4",
+      "description": "Day Habilitation with Meals (1:4)",
+      "rate": 9.23,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "S9977",
+      "modifiers": "U4",
+      "description": "Day Habilitation with Meals (1:4)",
+      "rate": 9.46,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T1001",
+      "modifiers": "U4",
+      "description": "Skilled Nursing Initial Assessment",
+      "rate": 151.08,
+      "unitType": "One Assessment",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T1002",
+      "modifiers": "U4",
+      "description": "Extended Nursing RN Services",
+      "rate": 18.89,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T1003",
+      "modifiers": "U4",
+      "description": "Extended Nursing LPN Services (1:1)",
+      "rate": 15.73,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T1005",
+      "modifiers": "U4",
+      "description": "Hourly Respite (ONLY PROVIDED IN PERSONS HOME)",
+      "rate": 8.49,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T1005",
+      "modifiers": "U4 22",
+      "description": "Hourly Respite, extended",
+      "rate": 8.49,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T1005",
+      "modifiers": "U4 22 X1",
+      "description": "Respite Daily (ONLY PROVIDED OUTSIDE OF THE PERSONS HOME; Billing is hourly/service is daily), Extended",
+      "rate": 8.49,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T1005",
+      "modifiers": "U4 X1",
+      "description": "Respite Daily (ONLY PROVIDED OUTSIDE OF THE PERSONS HOME; Billing is hourly/service is daily)",
+      "rate": 8.49,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T1019",
+      "modifiers": "U1 22",
+      "description": "Personal Care Services",
+      "rate": 7.7,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2015",
+      "modifiers": "U4 HI",
+      "description": "Employment Readiness",
+      "rate": 6.28,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2015",
+      "modifiers": "U4 HI",
+      "description": "Employment Readiness",
+      "rate": 6.44,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2015",
+      "modifiers": "U4 HI GT",
+      "description": "Employment Readiness",
+      "rate": 3.24,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2015",
+      "modifiers": "U4 HI GT",
+      "description": "Employment Readiness",
+      "rate": 3.33,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U1",
+      "description": "SL (3) Basic Support Level 1 (R-ON)",
+      "rate": 305.76,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U1",
+      "description": "SL (3) Basic Support Level 1 (R-ON)",
+      "rate": 308.68,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U1 HI",
+      "description": "SL (3) Basic Support Level 1 W/TRANS (R-ON)",
+      "rate": 388.7,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U1 HI",
+      "description": "SL (3) Basic Support Level 1 W/TRANS (R-ON)",
+      "rate": 397.81,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U1 HI V1",
+      "description": "SL (3) Basic Support Level 1 W/TRANS (R-ON) + 1",
+      "rate": 402.42,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U1 HI V1",
+      "description": "SL (3) Basic Support Level 1 W/TRANS (R-ON) + 1",
+      "rate": 411.53,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U1 HI V2",
+      "description": "SL (3) Basic Support Level 1 W/TRANS (R-ON) + 2",
+      "rate": 399.58,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U1 HI V2",
+      "description": "SL (3) Basic Support Level 1 W/TRANS (R-ON) + 2",
+      "rate": 408.69,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U1 V1",
+      "description": "SL (3) Basic Support Level 1 (R-ON) + 1",
+      "rate": 319.48,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U1 V1",
+      "description": "SL (3) Basic Support Level 1 (R-ON) + 1",
+      "rate": 322.4,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U1 V2",
+      "description": "SL (3) Basic Support Level 1 (R-ON) + 2",
+      "rate": 316.64,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U1 V2",
+      "description": "SL (3) Basic Support Level 1 (R-ON) + 2",
+      "rate": 319.56,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U3",
+      "description": "SL (3) Moderate Support Level (1) (R-ON)",
+      "rate": 445.22,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U3",
+      "description": "SL (3) Moderate Support Level (1) (R-ON)",
+      "rate": 448.94,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U3 HI",
+      "description": "SL (3) Moderate Support Level 1 W/TRANS (R-ON)",
+      "rate": 528.17,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U3 HI",
+      "description": "SL (3) Moderate Support Level 1 W/TRANS (R-ON)",
+      "rate": 538.06,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U3 HI V1",
+      "description": "SL (3) Moderate Support Level 1 W/TRANS (R-ON) + 1",
+      "rate": 548.74,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U3 HI V1",
+      "description": "SL (3) Moderate Support Level 1 W/TRANS (R-ON) + 1",
+      "rate": 558.63,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U3 HI V2",
+      "description": "SL (3) Moderate Support Level 1 W/TRANS (R-ON) + 2",
+      "rate": 538.34,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U3 HI V2",
+      "description": "SL (3) Moderate Support Level 1 W/TRANS (R-ON) + 2",
+      "rate": 548.28,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U3 V1",
+      "description": "SL (3) Moderate Support Level (1) (R-ON) + 1",
+      "rate": 465.79,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U3 V1",
+      "description": "SL (3) Moderate Support Level (1) (R-ON) + 1",
+      "rate": 469.51,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U3 V2",
+      "description": "SL (3) Moderate Support Level (1) (R-ON) + 2",
+      "rate": 455.39,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U3 V2",
+      "description": "SL (3) Moderate Support Level (1) (R-ON) + 2",
+      "rate": 459.15,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U5",
+      "description": "SL (3) Intensive Support Level 1 (R-ON)",
+      "rate": 490.29,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U5",
+      "description": "SL (3) Intensive Support Level 1 (R-ON)",
+      "rate": 494.0,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U5 HI",
+      "description": "SL (3) Intensive Support Level 1 W/TRANS (R-ON)",
+      "rate": 573.23,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U5 HI",
+      "description": "SL (3) Intensive Support Level 1 W/TRANS (R-ON)",
+      "rate": 583.13,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U5 HI V1",
+      "description": "SL (3) Intensive Support Level 1 W/TRANS (R-ON) + 1",
+      "rate": 591.24,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U5 HI V1",
+      "description": "SL (3) Intensive Support Level 1 W/TRANS (R-ON) + 1",
+      "rate": 601.14,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U5 HI V2",
+      "description": "SL (3) Intensive Support Level 1 W/TRANS (R-ON) + 2",
+      "rate": 566.71,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U5 HI V2",
+      "description": "SL (3) Intensive Support Level 1 W/TRANS (R-ON) + 2",
+      "rate": 576.6,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U5 V1",
+      "description": "SL (3) Intensive Support Level 1 (R-ON) + 1",
+      "rate": 508.3,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U5 V1",
+      "description": "SL (3) Intensive Support Level 1 (R-ON) + 1",
+      "rate": 512.01,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U5 V2",
+      "description": "SL (3) Intensive Support Level 1 (R-ON) + 2",
+      "rate": 483.76,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U5 V2",
+      "description": "SL (3) Intensive Support Level 1 (R-ON) + 2",
+      "rate": 487.48,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U7",
+      "description": "SL (2) Basic Support Level 1 (R-ON)",
+      "rate": 400.7,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U7",
+      "description": "SL (2) Basic Support Level 1 (R-ON)",
+      "rate": 403.95,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U7 HI",
+      "description": "SL (2) Basic Support Level 1 W/TRANS (R-ON)",
+      "rate": 511.21,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U7 HI",
+      "description": "SL (2) Basic Support Level 1 W/TRANS (R-ON)",
+      "rate": 520.64,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U7 HI V1",
+      "description": "SL (2) Basic Support Level 1 W/TRANS (R-ON) + 1",
+      "rate": 492.31,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U7 HI V1",
+      "description": "SL (2) Basic Support Level 1 W/TRANS (R-ON) + 1",
+      "rate": 501.43,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U7 HI V2",
+      "description": "SL (2) Basic Support Level 1 W/TRANS (R-ON) + 2",
+      "rate": 460.72,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U7 HI V2",
+      "description": "SL (2) Basic Support Level 1 W/TRANS (R-ON) + 2",
+      "rate": 469.85,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U7 V1",
+      "description": "SL (2) Basic Support Level 1 (R-ON) + 1",
+      "rate": 381.8,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U7 V1",
+      "description": "SL (2) Basic Support Level 1 (R-ON) + 1",
+      "rate": 384.75,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U7 V2",
+      "description": "SL (2) Basic Support Level 1 (R-ON) + 2",
+      "rate": 350.22,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U7 V2",
+      "description": "SL (2) Basic Support Level 1 (R-ON) + 2",
+      "rate": 353.16,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U9",
+      "description": "SL (2) Moderate Support Level 1 (R-ON)",
+      "rate": 494.61,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U9",
+      "description": "SL (2) Moderate Support Level 1 (R-ON)",
+      "rate": 498.53,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U9 HI",
+      "description": "SL (2) Moderate Support Level 1 W/TRANS (R-ON)",
+      "rate": 605.11,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U9 HI",
+      "description": "SL (2) Moderate Support Level 1 W/TRANS (R-ON)",
+      "rate": 615.21,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U9 HI V1",
+      "description": "SL (2) Moderate Support Level 1 W/TRANS (R-ON) + 1",
+      "rate": 603.63,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U9 HI V1",
+      "description": "SL (2) Moderate Support Level 1 W/TRANS (R-ON) + 1",
+      "rate": 613.73,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U9 HI V2",
+      "description": "SL (2) Moderate Support Level 1 W/TRANS (R-ON) + 2",
+      "rate": 570.4,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U9 HI V2",
+      "description": "SL (2) Moderate Support Level 1 W/TRANS (R-ON) + 2",
+      "rate": 580.49,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U9 V1",
+      "description": "SL (2) Moderate Support Level 1 (R-ON) + 1",
+      "rate": 493.13,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U9 V1",
+      "description": "SL (2) Moderate Support Level 1 (R-ON) + 1",
+      "rate": 497.05,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U9 V2",
+      "description": "SL (2) Moderate Support Level 1 (R-ON) + 2",
+      "rate": 459.89,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT U9 V2",
+      "description": "SL (2) Moderate Support Level 1 (R-ON) + 2",
+      "rate": 463.81,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT UB",
+      "description": "SL (2) Intensive Support Level (1) (R-ON)",
+      "rate": 676.96,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT UB",
+      "description": "SL (2) Intensive Support Level (1) (R-ON)",
+      "rate": 681.43,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT UB HI",
+      "description": "SL (2) Intensive Support Level 1 W/TRANS (R-ON)",
+      "rate": 787.47,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT UB HI",
+      "description": "SL (2) Intensive Support Level 1 W/TRANS (R-ON)",
+      "rate": 798.11,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT UB HI V1",
+      "description": "SL (2) Intensive Support Level 1 W/TRANS (R-ON) + 1",
+      "rate": 775.06,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT UB HI V1",
+      "description": "SL (2) Intensive Support Level 1 W/TRANS (R-ON) + 1",
+      "rate": 785.71,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT UB HI V2",
+      "description": "SL (2) Intensive Support Level 1 W/TRANS (R-ON) + 2",
+      "rate": 689.71,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT UB HI V2",
+      "description": "SL (2) Intensive Support Level 1 W/TRANS (R-ON) + 2",
+      "rate": 700.35,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT UB V1",
+      "description": "SL (2) Intensive Support Level (1) (R-ON) + 1",
+      "rate": 664.56,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT UB V1",
+      "description": "SL (2) Intensive Support Level (1) (R-ON) + 1",
+      "rate": 669.03,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT UB V2",
+      "description": "SL (2) Intensive Support Level (1) (R-ON) + 2",
+      "rate": 579.2,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT UB V2",
+      "description": "SL (2) Intensive Support Level (1) (R-ON) + 2",
+      "rate": 583.67,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT UC",
+      "description": "SL (1) One to One Awake Overnight (R-ON)",
+      "rate": 744.88,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT UC",
+      "description": "SL (1) One to One Awake Overnight (R-ON)",
+      "rate": 749.26,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT UC HI",
+      "description": "SL (1) One to One Awake Overnight W/TRANS (R-ON)",
+      "rate": 938.06,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT UC HI",
+      "description": "SL (1) One to One Awake Overnight W/TRANS (R-ON)",
+      "rate": 948.62,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT UC HI V1",
+      "description": "SL (1) One to One Awake Overnight W/TRANS (R-ON) + 1",
+      "rate": 887.65,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT UC HI V1",
+      "description": "SL (1) One to One Awake Overnight W/TRANS (R-ON) + 1",
+      "rate": 898.33,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT UC HI V2",
+      "description": "SL (1) One to One Awake Overnight W/TRANS (R-ON) + 2",
+      "rate": 756.07,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT UC HI V2",
+      "description": "SL (1) One to One Awake Overnight W/TRANS (R-ON) + 2",
+      "rate": 766.97,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT UC V1",
+      "description": "SL (1) One to One Awake Overnight (R-ON) + 1",
+      "rate": 694.47,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT UC V1",
+      "description": "SL (1) One to One Awake Overnight (R-ON) + 1",
+      "rate": 698.98,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT UC V2",
+      "description": "SL (1) One to One Awake Overnight (R-ON) + 2",
+      "rate": 562.89,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "GT UC V2",
+      "description": "SL (1) One to One Awake Overnight (R-ON) + 2",
+      "rate": 567.62,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U1",
+      "description": "SL (3) Basic Support Level 1",
+      "rate": 346.31,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U1",
+      "description": "SL (3) Basic Support Level 1",
+      "rate": 349.24,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U1 HI",
+      "description": "SL (3) Basic Support Level 1 W/TRANS",
+      "rate": 429.26,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U1 HI",
+      "description": "SL (3) Basic Support Level 1 W/TRANS",
+      "rate": 438.36,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U2",
+      "description": "SL (3) Basic Support Level 2",
+      "rate": 346.31,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U2",
+      "description": "SL (3) Basic Support Level 2",
+      "rate": 349.24,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U2 HI",
+      "description": "SL (3) Basic Support Level 2 W/TRANS",
+      "rate": 429.26,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U2 HI",
+      "description": "SL (3) Basic Support Level 2 W/TRANS",
+      "rate": 438.36,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U3",
+      "description": "SL (3) Moderate Support Level (1)",
+      "rate": 485.77,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U3",
+      "description": "SL (3) Moderate Support Level (1)",
+      "rate": 489.49,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U3 HI",
+      "description": "SL (3) Moderate Support Level 1 W/TRANS",
+      "rate": 568.72,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U3 HI",
+      "description": "SL (3) Moderate Support Level 1 W/TRANS",
+      "rate": 578.62,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U4",
+      "description": "SL (3) Moderate Support Level 2",
+      "rate": 485.77,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U4",
+      "description": "SL (3) Moderate Support Level 2",
+      "rate": 489.49,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U4 HI",
+      "description": "SL (3) Moderate Support Level 2 W/TRANS",
+      "rate": 568.72,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U4 HI",
+      "description": "SL (3) Moderate Support Level 2 W/TRANS",
+      "rate": 578.61,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U5",
+      "description": "SL (3) Intensive Support Level 1",
+      "rate": 530.84,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U5",
+      "description": "SL (3) Intensive Support Level 1",
+      "rate": 534.56,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U5 HI",
+      "description": "SL (3) Intensive Support Level 1 W/TRANS",
+      "rate": 613.78,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U5 HI",
+      "description": "SL (3) Intensive Support Level 1 W/TRANS",
+      "rate": 623.68,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U6",
+      "description": "SL (3) Intensive Support Level 2",
+      "rate": 623.1,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U6",
+      "description": "SL (3) Intensive Support Level 2",
+      "rate": 626.82,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U6 HI",
+      "description": "SL (3) Intensive Support Level 2 W/TRANS",
+      "rate": 706.05,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U6 HI",
+      "description": "SL (3) Intensive Support Level 2 W/TRANS",
+      "rate": 715.95,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U7",
+      "description": "SL (2) Basic Support Level 1",
+      "rate": 476.55,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U7",
+      "description": "SL (2) Basic Support Level 1",
+      "rate": 479.86,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U7 HI",
+      "description": "SL (2) Basic Support Level 1 W/TRANS",
+      "rate": 587.05,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U7 HI",
+      "description": "SL (2) Basic Support Level 1 W/TRANS",
+      "rate": 596.55,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U8",
+      "description": "SL (2) Basic Support Level 2",
+      "rate": 476.89,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U8",
+      "description": "SL (2) Basic Support Level 2",
+      "rate": 480.21,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U8 HI",
+      "description": "SL (2) Basic Support Level 2 W/TRANS",
+      "rate": 587.39,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U8 HI",
+      "description": "SL (2) Basic Support Level 2 W/TRANS",
+      "rate": 596.9,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U9",
+      "description": "SL (2) Moderate Support Level 1",
+      "rate": 569.76,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U9",
+      "description": "SL (2) Moderate Support Level 1",
+      "rate": 573.68,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U9 HI",
+      "description": "SL (2) Moderate Support Level 1 W/TRANS",
+      "rate": 680.27,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "U9 HI",
+      "description": "SL (2) Moderate Support Level 1 W/TRANS",
+      "rate": 690.36,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "UA",
+      "description": "SL (2) Moderate Support Level 2",
+      "rate": 644.59,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "UA",
+      "description": "SL (2) Moderate Support Level 2",
+      "rate": 648.35,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "UA HI",
+      "description": "SL (2) Moderate Support Level 2 W/TRANS",
+      "rate": 755.1,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "UA HI",
+      "description": "SL (2) Moderate Support Level 2 W/TRANS",
+      "rate": 765.04,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "UB",
+      "description": "SL (2) Intensive Support Level (1)",
+      "rate": 753.83,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "UB",
+      "description": "SL (2) Intensive Support Level (1)",
+      "rate": 758.34,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "UB HI",
+      "description": "SL (2) Intensive Support Level 1 W/TRANS",
+      "rate": 864.34,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "UB HI",
+      "description": "SL (2) Intensive Support Level 1 W/TRANS",
+      "rate": 875.02,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "UC",
+      "description": "SL (1) One to One Awake Overnight",
+      "rate": 925.23,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "UC",
+      "description": "SL (1) One to One Awake Overnight",
+      "rate": 929.73,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "UC HI",
+      "description": "SL (1) One to One Awake Overnight W/TRANS",
+      "rate": 1118.4,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "UC HI",
+      "description": "SL (1) One to One Awake Overnight W/TRANS",
+      "rate": 1129.09,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "UD",
+      "description": "SL (1) One to One Asleep Overnight",
+      "rate": 925.23,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "UD",
+      "description": "SL (1) One to One Asleep Overnight",
+      "rate": 929.73,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2016",
+      "modifiers": "UD HI",
+      "description": "SL (1) One to One Asleep Overnight W/TRANS",
+      "rate": 1118.4,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2016",
+      "modifiers": "UD HI",
+      "description": "SL (1) One to One Asleep Overnight W/TRANS",
+      "rate": 1129.09,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2017",
+      "modifiers": "TE HI",
+      "description": "Supported Living (3) with 24 Skilled Nursing with Transportation",
+      "rate": 749.58,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2017",
+      "modifiers": "TE HI",
+      "description": "Supported Living (3) with 24 Skilled Nursing with Transportation",
+      "rate": 767.11,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2017",
+      "modifiers": "U1",
+      "description": "SL Periodic",
+      "rate": 9.52,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2017",
+      "modifiers": "U1 GT",
+      "description": "SL Periodic",
+      "rate": 5.4,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2017",
+      "modifiers": "U1 HI",
+      "description": "SL Periodic with transportation",
+      "rate": 10.32,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2017",
+      "modifiers": "U1 HI GT",
+      "description": "SL Periodic with transportation",
+      "rate": 10.32,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2017",
+      "modifiers": "U1 TE",
+      "description": "Supported Living (3) with 24 Skilled Nursing (LPN)",
+      "rate": 666.63,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2017",
+      "modifiers": "U1 TE",
+      "description": "Supported Living (3) with 24 Skilled Nursing (LPN)",
+      "rate": 677.98,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2017",
+      "modifiers": "V3 TG",
+      "description": "State Option to Provide HCBS in Acute Care Hospital Settings",
+      "rate": 7.7,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U1 H1",
+      "description": "Individual SE Intake & Assessment Professional",
+      "rate": 15.39,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U1 H1",
+      "description": "Individual SE Intake & Assessment Professional",
+      "rate": 15.78,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U1 H1 GT",
+      "description": "Individual SE Intake & Assessment Professional",
+      "rate": 15.39,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U1 H1 GT",
+      "description": "Individual SE Intake & Assessment Professional",
+      "rate": 15.78,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U2 H1",
+      "description": "Individual SE Intake & Assessment Paraprofessional",
+      "rate": 10.03,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U2 H1 GT",
+      "description": "Individual SE Intake & Assessment Paraprofessional",
+      "rate": 10.03,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U3 H1",
+      "description": "Individual SE Job Placement Professional",
+      "rate": 15.39,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U3 H1",
+      "description": "Individual SE Job Placement Professional",
+      "rate": 15.78,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U3 H1 22",
+      "description": "Individual SE Job Placement Professional, Extended",
+      "rate": 15.39,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U3 H1 22",
+      "description": "Individual SE Job Placement Professional, Extended",
+      "rate": 15.78,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U3 H1 22 GT",
+      "description": "Individual SE Job Placement Professional, Extended",
+      "rate": 15.39,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U3 H1 22 GT",
+      "description": "Individual SE Job Placement Professional, Extended",
+      "rate": 15.78,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U3 H1 GT",
+      "description": "Individual SE Job Placement Professional",
+      "rate": 15.39,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U3 H1 GT",
+      "description": "Individual SE Job Placement Professional",
+      "rate": 15.78,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U4 H1",
+      "description": "Individual SE Job Placement Paraprofessional",
+      "rate": 10.03,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U4 H1 22",
+      "description": "Individual SE Job Placement Paraprofessional Extended",
+      "rate": 10.03,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U4 H1 22 GT",
+      "description": "Individual SE Job Placement Paraprofessional Extended",
+      "rate": 10.03,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U4 H1 GT",
+      "description": "Individual SE Job Placement Paraprofessional",
+      "rate": 10.03,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U5",
+      "description": "Individual SE Job Training & Supports Professional",
+      "rate": 15.39,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U5",
+      "description": "Individual SE Job Training & Supports Professional",
+      "rate": 15.78,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U5 22",
+      "description": "Individual SE Job Training & Supports Professional, extended",
+      "rate": 15.39,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U5 22",
+      "description": "Individual SE Job Training & Supports Professional, extended",
+      "rate": 15.78,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U5 22 GT",
+      "description": "Individual SE Job Training & Supports Professional, extended",
+      "rate": 15.39,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U5 22 GT",
+      "description": "Individual SE Job Training & Supports Professional, extended",
+      "rate": 15.78,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U5 GT",
+      "description": "Individual SE Job Training & Supports Professional",
+      "rate": 15.39,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U5 GT",
+      "description": "Individual SE Job Training & Supports Professional",
+      "rate": 15.78,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U5 HI",
+      "description": "SE Gp Job Training & Supports Professional",
+      "rate": 4.12,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U5 HI",
+      "description": "SE Gp Job Training & Supports Professional",
+      "rate": 4.23,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U5 HI 22",
+      "description": "SE Gp Job Training & Supports Professional Extended",
+      "rate": 4.12,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U5 HI 22",
+      "description": "SE Gp Job Training & Supports Professional Extended",
+      "rate": 4.23,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U5 HI 22 GT",
+      "description": "SE Gp Job Training & Supports Professional Extended",
+      "rate": 4.12,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U5 HI 22 GT",
+      "description": "SE Gp Job Training & Supports Professional Extended",
+      "rate": 4.23,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U5 HI GT",
+      "description": "SE Gp Job Training & Supports Professional",
+      "rate": 4.12,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U5 HI GT",
+      "description": "SE Gp Job Training & Supports Professional",
+      "rate": 4.23,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U6",
+      "description": "Individual SE Job Training & Supports Paraprofessional",
+      "rate": 10.03,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U6 22",
+      "description": "Individual SE Job Training & Supports Paraprofessional, extended",
+      "rate": 10.03,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U6 22 GT",
+      "description": "Individual SE Job Training & Supports Paraprofessional, extended",
+      "rate": 10.03,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U6 GT",
+      "description": "Individual SE Job Training & Supports Paraprofessional",
+      "rate": 10.03,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U6 HI",
+      "description": "SE Gp Job Training & Supports Paraprofessional",
+      "rate": 4.85,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U6 HI 22",
+      "description": "SE Gp Job Training & Supports Paraprofessional Extended",
+      "rate": 4.85,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U6 HI 22 GT",
+      "description": "SE Gp Job Training & Supports Paraprofessional Extended",
+      "rate": 4.85,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U6 HI GT",
+      "description": "SE Gp Job Training & Supports Paraprofessional",
+      "rate": 4.85,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U7 HI",
+      "description": "SE Gp Long Term Follow Along Professional",
+      "rate": 4.12,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U7 HI",
+      "description": "SE Gp Long Term Follow Along Professional",
+      "rate": 4.23,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U7 HI 22",
+      "description": "SE Gp Long Term Follow Along Professional Extended",
+      "rate": 4.12,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U7 HI 22",
+      "description": "SE Gp Long Term Follow Along Professional Extended",
+      "rate": 4.23,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U7 HI 22 GT",
+      "description": "SE Gp Long Term Follow Along Professional Extended",
+      "rate": 4.12,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U7 HI 22 GT",
+      "description": "SE Gp Long Term Follow Along Professional Extended",
+      "rate": 4.23,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U7 HI GT",
+      "description": "SE Gp Long Term Follow Along Professional",
+      "rate": 4.12,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U7 HI GT",
+      "description": "SE Gp Long Term Follow Along Professional",
+      "rate": 4.23,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U8 HI",
+      "description": "SE Gp Long Term Follow Along Paraprofessional",
+      "rate": 4.85,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U8 HI 22",
+      "description": "SE Gp Long Term Follow Along Paraprofessional Extended",
+      "rate": 4.85,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U8 HI 22 GT",
+      "description": "SE Gp Long Term Follow Along Paraprofessional Extended",
+      "rate": 4.85,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U8 HI GT",
+      "description": "SE Gp Long Term Follow Along Paraprofessional",
+      "rate": 4.85,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U9 HI",
+      "description": "Individual SE Long Term Follow Along Professional",
+      "rate": 8.53,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U9 HI",
+      "description": "Individual SE Long Term Follow Along Professional",
+      "rate": 8.75,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U9 HI 22",
+      "description": "Individual SE Long Term Follow Along Professional Extended",
+      "rate": 8.53,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U9 HI 22",
+      "description": "Individual SE Long Term Follow Along Professional Extended",
+      "rate": 8.75,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U9 HI 22 GT",
+      "description": "Individual SE Long Term Follow Along Professional Extended",
+      "rate": 8.53,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U9 HI 22 GT",
+      "description": "Individual SE Long Term Follow Along Professional Extended",
+      "rate": 8.75,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U9 HI GT",
+      "description": "Individual SE Long Term Follow Along Professional",
+      "rate": 8.53,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2019",
+      "modifiers": "U9 HI GT",
+      "description": "Individual SE Long Term Follow Along Professional",
+      "rate": 8.75,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "UA HI",
+      "description": "Individual SE Long Term Follow Along Paraprofessional",
+      "rate": 10.03,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "UA HI 22",
+      "description": "Individual SE Long Term Follow Along Paraprofessional Extended",
+      "rate": 10.03,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "UA HI 22 GT",
+      "description": "Individual SE Long Term Follow Along Paraprofessional Extended",
+      "rate": 10.03,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2019",
+      "modifiers": "UA HI GT",
+      "description": "Individual SE Long Term Follow Along Paraprofessional",
+      "rate": 10.03,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2021",
+      "modifiers": "HI",
+      "description": "Individualized Day Supports (1:2)",
+      "rate": 9.11,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2021",
+      "modifiers": "U2",
+      "description": "Small Group Day Hab (1:3)",
+      "rate": 10.54,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2021",
+      "modifiers": "U2",
+      "description": "Small Group Day Hab (1:3)",
+      "rate": 10.8,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2021",
+      "modifiers": "U2 GT",
+      "description": "Small Group Day Hab (1:6)",
+      "rate": 5.35,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2021",
+      "modifiers": "U2 GT",
+      "description": "Small Group Day Hab (1:6)",
+      "rate": 5.48,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2021",
+      "modifiers": "U3",
+      "description": "Individualized Day Supports (1:1)",
+      "rate": 12.91,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2021",
+      "modifiers": "U3 X1",
+      "description": "Individualized Day Supports (1:1)",
+      "rate": 12.91,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2021",
+      "modifiers": "U4",
+      "description": "Day Habilitation",
+      "rate": 7.28,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2021",
+      "modifiers": "U4",
+      "description": "Day Habilitation",
+      "rate": 7.46,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2021",
+      "modifiers": "U4 GT",
+      "description": "Day Habilitation",
+      "rate": 3.76,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2021",
+      "modifiers": "U4 GT",
+      "description": "Day Habilitation",
+      "rate": 3.86,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2021",
+      "modifiers": "U5",
+      "description": "Day Habilitation (1:1)",
+      "rate": 13.23,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2021",
+      "modifiers": "U5",
+      "description": "Day Habilitation (1:1)",
+      "rate": 13.56,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2021",
+      "modifiers": "U5 GT",
+      "description": "Day Habilitation (1:6)",
+      "rate": 4.59,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2021",
+      "modifiers": "U5 GT",
+      "description": "Day Habilitation (1:6)",
+      "rate": 4.7,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2029",
+      "modifiers": "U1",
+      "description": "Assistive Technology Services Assessment",
+      "rate": 31.65,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2029",
+      "modifiers": "U1",
+      "description": "Assistive Technology Services Assessment",
+      "rate": 32.45,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2029",
+      "modifiers": "U1 GT",
+      "description": "Assistive Technology Services Assessment-Telehealth",
+      "rate": 31.65,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2029",
+      "modifiers": "U1 GT",
+      "description": "Assistive Technology Services Assessment-Telehealth",
+      "rate": 32.45,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2029",
+      "modifiers": "U2",
+      "description": "Assistive Technology Ongoing",
+      "rate": 31.65,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2029",
+      "modifiers": "U2",
+      "description": "Assistive Technology Ongoing",
+      "rate": 32.45,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2029",
+      "modifiers": "U2 22",
+      "description": "Assistive Technology Ongoing-Extenstion",
+      "rate": 31.65,
+      "unitType": "15 min",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2029",
+      "modifiers": "U2 22",
+      "description": "Assistive Technology Ongoing-Extenstion",
+      "rate": 32.45,
+      "unitType": "15 min",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2033",
+      "modifiers": "U1",
+      "description": "Residential Habilitation (4 people) Basic Support (Level 1)",
+      "rate": 379.76,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2033",
+      "modifiers": "U1",
+      "description": "Residential Habilitation (4 people) Basic Support (Level 1)",
+      "rate": 389.26,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2033",
+      "modifiers": "U1 TE",
+      "description": "Residential Habilitation(4 people)-with 24 Hr. Skilled Nursing (LPN)",
+      "rate": 802.34,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2033",
+      "modifiers": "U1 TE",
+      "description": "Residential Habilitation(4 people)-with 24 Hr. Skilled Nursing (LPN)",
+      "rate": 820.15,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2033",
+      "modifiers": "U2",
+      "description": "Residential Habilitation (4 people) Moderate Support (Level 2)",
+      "rate": 536.0,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2033",
+      "modifiers": "U2",
+      "description": "Residential Habilitation (4 people) Moderate Support (Level 2)",
+      "rate": 546.69,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2033",
+      "modifiers": "U2 HI",
+      "description": "Residential Habilitation (5/6 people) with 24 Hr. Skilled Nursing (LPN)",
+      "rate": 679.1,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2033",
+      "modifiers": "U2 HI",
+      "description": "Residential Habilitation (5/6 people) with 24 Hr. Skilled Nursing (LPN)",
+      "rate": 694.61,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2033",
+      "modifiers": "U3",
+      "description": "Residential Habilitation(4 people) Enhanced Support (Level 3)",
+      "rate": 605.2,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2033",
+      "modifiers": "U3",
+      "description": "Residential Habilitation(4 people) Enhanced Support (Level 3)",
+      "rate": 615.89,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2033",
+      "modifiers": "U4",
+      "description": "Residential Habilitation(4 people) Intensive Support",
+      "rate": 741.32,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2033",
+      "modifiers": "U4",
+      "description": "Residential Habilitation(4 people) Intensive Support",
+      "rate": 752.69,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2033",
+      "modifiers": "U5",
+      "description": "Residential Habilitation(5/6 people) Basic Support (Level 1)",
+      "rate": 406.04,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2033",
+      "modifiers": "U5",
+      "description": "Residential Habilitation(5/6 people) Basic Support (Level 1)",
+      "rate": 416.11,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2033",
+      "modifiers": "U6",
+      "description": "Residential Habilitation(5/6 people) Moderate Support (Level 2)",
+      "rate": 485.53,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2033",
+      "modifiers": "U6",
+      "description": "Residential Habilitation(5/6 people) Moderate Support (Level 2)",
+      "rate": 496.07,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2033",
+      "modifiers": "U7",
+      "description": "Residential Habilitation(5/6 people) Enhanced Moderate Support (Level-3)",
+      "rate": 534.03,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2033",
+      "modifiers": "U7",
+      "description": "Residential Habilitation(5/6 people) Enhanced Moderate Support (Level-3)",
+      "rate": 544.57,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2033",
+      "modifiers": "U8",
+      "description": "Residential Habilitation(5/6 people) Intensive Support",
+      "rate": 693.2,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": "06/30/2026"
+    },
+    {
+      "code": "T2033",
+      "modifiers": "U8",
+      "description": "Residential Habilitation(5/6 people) Intensive Support",
+      "rate": 705.39,
+      "unitType": "Daily",
+      "effectiveStart": "07/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2033",
+      "modifiers": "UA",
+      "description": "Host Home Basic Acuity",
+      "rate": 234.11,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2033",
+      "modifiers": "UB",
+      "description": "Host Home Medium Acuity",
+      "rate": 261.83,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2033",
+      "modifiers": "UC",
+      "description": "Host Home Intense Acuity",
+      "rate": 340.37,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2033",
+      "modifiers": "UD",
+      "description": "Host Home High Acuity",
+      "rate": 770.09,
+      "unitType": "Daily",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    },
+    {
+      "code": "T2038",
+      "modifiers": "U4",
+      "description": "One-Time Transitional Service",
+      "rate": 5000.0,
+      "unitType": "One Service",
+      "effectiveStart": "01/01/2026",
+      "effectiveEnd": ""
+    }
+  ]
+}
