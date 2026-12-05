@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlparse
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SOURCES_PATH = REPO_ROOT / "config" / "sources.json"
@@ -375,6 +376,50 @@ def merge_historical_rates(
     return sort_rates(retained)
 
 
+def validate_https_url(
+    url: Any,
+    allowed_hosts: tuple[str, ...] | None = None,
+) -> str:
+    """Validate that a URL is HTTPS and optionally matches an allowed host suffix.
+
+    An entry like 'dc.gov' matches 'dc.gov' and '*.dc.gov' (but not 'evil-dc.gov').
+    Raises ValueError if invalid.
+    """
+    if not isinstance(url, str) or not url.strip():
+        raise ValueError(f"Invalid URL: {url!r}")
+
+    parsed = urlparse(url.strip())
+    if parsed.scheme.lower() != "https" or not parsed.hostname:
+        raise ValueError(f"URL must use https:// with a valid host: {url!r}")
+
+    host = parsed.hostname.lower().rstrip(".")
+    if allowed_hosts is not None:
+        normalized_allowed = [h.lower().lstrip(".") for h in allowed_hosts]
+        if not any(host == a or host.endswith(f".{a}") for a in normalized_allowed):
+            raise ValueError(
+                f"URL host '{host}' is not in allowed hosts {list(allowed_hosts)}: {url!r}"
+            )
+
+    return url.strip()
+
+
+def check_schedule_sanity(
+    existing: dict[str, Any] | None,
+    candidate: dict[str, Any],
+    max_drop_ratio: float = 0.25,
+) -> None:
+    """Fail loudly if a candidate schedule drops an anomalous fraction of rates."""
+    if not existing:
+        return
+    old_count = len(existing.get("rates", []))
+    new_count = len(candidate.get("rates", []))
+    if old_count >= 10 and new_count < old_count * (1.0 - max_drop_ratio):
+        raise ValueError(
+            f"Anomalous rate count drop detected ({old_count} -> {new_count}, "
+            f"exceeds {int(max_drop_ratio * 100)}% threshold); refusing to overwrite"
+        )
+
+
 def validate_schedule(payload: dict[str, Any]) -> None:
     """Validate a fee schedule payload against schema v1. Raises ValueError on error."""
     if not isinstance(payload, dict):
@@ -387,6 +432,8 @@ def validate_schedule(payload: dict[str, Any]) -> None:
         val = payload.get(field)
         if not isinstance(val, str) or not val.strip():
             raise ValueError(f"Missing or empty top-level field: '{field}'")
+
+    validate_https_url(payload["sourceUrl"])
 
     rates = payload.get("rates")
     if not isinstance(rates, list) or len(rates) == 0:

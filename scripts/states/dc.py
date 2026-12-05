@@ -31,18 +31,58 @@ from scripts.common import (
     parse_procedure_code_and_modifiers,
     sort_rates,
     utc_now_iso,
+    validate_https_url,
     validate_schedule,
 )
 
 REQUEST_TIMEOUT_SECONDS = 30
+MAX_DOWNLOAD_BYTES = 20 * 1024 * 1024  # 20 MB cap against oversized/malicious files
+ALLOWED_DC_HOSTS = ("dc.gov",)
 _EXCEL_EXT_RE = re.compile(r"\.xlsx?(?:$|\?)", re.IGNORECASE)
 
 
-def find_latest_excel_link(html: str, base_url: str) -> tuple[str, str]:
+def _safe_download(
+    url: str,
+    headers: dict[str, str],
+    allowed_hosts: tuple[str, ...] = ALLOWED_DC_HOSTS,
+    max_bytes: int = MAX_DOWNLOAD_BYTES,
+) -> bytes:
+    """Download a URL over HTTPS while enforcing host allowlists (including redirects) and size cap."""
+    validate_https_url(url, allowed_hosts=allowed_hosts)
+    with requests.get(
+        url,
+        headers=headers,
+        timeout=REQUEST_TIMEOUT_SECONDS,
+        stream=True,
+    ) as resp:
+        resp.raise_for_status()
+        # Re-verify final URL after any HTTP redirects.
+        validate_https_url(resp.url, allowed_hosts=allowed_hosts)
+
+        chunks: list[bytes] = []
+        total = 0
+        for chunk in resp.iter_content(chunk_size=65536):
+            if not chunk:
+                continue
+            total += len(chunk)
+            if total > max_bytes:
+                raise ValueError(
+                    f"Downloaded file from {resp.url} exceeds {max_bytes} byte limit"
+                )
+            chunks.append(chunk)
+        return b"".join(chunks)
+
+
+def find_latest_excel_link(
+    html: str,
+    base_url: str,
+    allowed_hosts: tuple[str, ...] = ALLOWED_DC_HOSTS,
+) -> tuple[str, str]:
     """Find the latest official IDD Waiver Rates Excel link on the DDS page.
 
+    Only considers HTTPS links whose host matches `allowed_hosts`.
     Returns (absolute_url, decoded_filename).
-    Raises ValueError if no Excel link can be found.
+    Raises ValueError if no valid Excel link can be found.
     """
     soup = BeautifulSoup(html, "html.parser")
     candidates: list[tuple[int, str, str]] = []
@@ -53,6 +93,11 @@ def find_latest_excel_link(html: str, base_url: str) -> tuple[str, str]:
             continue
 
         abs_url = urljoin(base_url, href)
+        try:
+            validate_https_url(abs_url, allowed_hosts=allowed_hosts)
+        except ValueError:
+            continue
+
         filename = unquote(Path(urlparse(abs_url).path).name)
         label = normalize_whitespace(anchor.get_text(" "))
         haystack = f"{filename} {label}".lower()
@@ -293,15 +338,16 @@ def fetch_and_parse(state_config: dict[str, Any] | None = None) -> tuple[dict[st
     program = cfg["program"]
 
     headers = {"User-Agent": USER_AGENT}
-    page_resp = requests.get(source_url, headers=headers, timeout=REQUEST_TIMEOUT_SECONDS)
-    page_resp.raise_for_status()
+    page_bytes = _safe_download(source_url, headers=headers, allowed_hosts=ALLOWED_DC_HOSTS)
+    page_html = page_bytes.decode("utf-8", errors="replace")
 
-    excel_url, filename = find_latest_excel_link(page_resp.text, source_url)
-    file_resp = requests.get(excel_url, headers=headers, timeout=REQUEST_TIMEOUT_SECONDS)
-    file_resp.raise_for_status()
+    excel_url, filename = find_latest_excel_link(
+        page_html, source_url, allowed_hosts=ALLOWED_DC_HOSTS
+    )
+    excel_bytes = _safe_download(excel_url, headers=headers, allowed_hosts=ALLOWED_DC_HOSTS)
 
     return parse_dc_workbook(
-        excel_bytes=file_resp.content,
+        excel_bytes=excel_bytes,
         source_url=source_url,
         source_file=filename,
         program=program,

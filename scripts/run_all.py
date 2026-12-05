@@ -25,6 +25,7 @@ from scripts.common import (
     INDEX_PATH,
     SCHEMA_VERSION,
     DiffResult,
+    check_schedule_sanity,
     compute_content_hash,
     compute_schedule_diff,
     load_json_if_exists,
@@ -85,6 +86,7 @@ def run_all(
     selected_states: list[str] | None = None,
     dry_run: bool = False,
     commit_message_file: Path | None = None,
+    allow_large_drop: bool = False,
 ) -> int:
     sources = load_sources()
     all_states: dict[str, dict[str, Any]] = sources["states"]
@@ -126,6 +128,8 @@ def run_all(
         candidate["rates"] = merged_rates
         candidate["contentHash"] = compute_content_hash(merged_rates)
         validate_schedule(candidate)
+        if not allow_large_drop:
+            check_schedule_sanity(existing, candidate)
 
         diff = compute_schedule_diff(existing, candidate)
         is_initial = existing is None
@@ -215,11 +219,17 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Optional file path to write the generated git commit message.",
     )
+    parser.add_argument(
+        "--allow-large-drop",
+        action="store_true",
+        help="Bypass the anomalous rate count drop guardrail.",
+    )
     args = parser.parse_args(argv)
     return run_all(
         selected_states=args.states,
         dry_run=args.dry_run,
         commit_message_file=args.commit_message_file,
+        allow_large_drop=args.allow_large_drop,
     )
 
 

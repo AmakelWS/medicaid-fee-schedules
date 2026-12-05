@@ -9,7 +9,9 @@ import openpyxl
 import pytest
 
 from scripts.common import (
+    DOCS_DIR,
     DiffResult,
+    check_schedule_sanity,
     compute_content_hash,
     compute_schedule_diff,
     load_sources,
@@ -20,6 +22,7 @@ from scripts.common import (
     parse_date_from_header,
     parse_procedure_code_and_modifiers,
     sort_rates,
+    validate_https_url,
     validate_schedule,
 )
 from scripts.run_all import build_commit_message
@@ -468,3 +471,80 @@ class TestDCParser:
         sources = load_sources()
         assert "DC" in sources["states"]
         assert sources["states"]["DC"]["sourceUrl"] == "https://dds.dc.gov/publication/idd-waiver-rates"
+
+
+class TestSecurityGuardrails:
+    @pytest.mark.parametrize(
+        "url",
+        [
+            "https://dds.dc.gov/publication/idd-waiver-rates",
+            "https://dc.gov/file.xlsx",
+            "https://sub.dds.dc.gov/path/file.xlsx",
+        ],
+    )
+    def test_validate_https_url_accepts_allowed_hosts(self, url):
+        assert validate_https_url(url, allowed_hosts=("dc.gov",)) == url
+
+    @pytest.mark.parametrize(
+        "url",
+        [
+            "http://dds.dc.gov/file.xlsx",
+            "javascript:alert(1)",
+            "data:text/html,<script>alert(1)</script>",
+            "https://evil-dc.gov/file.xlsx",
+            "https://dc.gov.evil.com/file.xlsx",
+            "",
+        ],
+    )
+    def test_validate_https_url_rejects_unsafe_or_off_domain(self, url):
+        with pytest.raises(ValueError):
+            validate_https_url(url, allowed_hosts=("dc.gov",))
+
+    def test_validate_schedule_rejects_non_https_source_url(self):
+        bad = _make_sample_payload()
+        bad["sourceUrl"] = "javascript:alert(1)"
+        with pytest.raises(ValueError, match="https://"):
+            validate_schedule(bad)
+
+    def test_find_latest_excel_link_ignores_off_domain_and_http(self):
+        html = """
+        <html><body>
+          <a href="https://evil.com/2029%20IDD%20Waiver%20Rates.xlsx">2029 IDD Waiver Rates</a>
+          <a href="http://dds.dc.gov/2028%20IDD%20Waiver%20Rates.xlsx">2028 IDD Waiver Rates</a>
+          <a href="/files/2026%20IDD%20Waiver%20Rates.xlsx">2026 IDD Waiver Rates</a>
+        </body></html>
+        """
+        url, filename = find_latest_excel_link(html, "https://dds.dc.gov/publication/idd-waiver-rates")
+        assert url == "https://dds.dc.gov/files/2026%20IDD%20Waiver%20Rates.xlsx"
+        assert filename == "2026 IDD Waiver Rates.xlsx"
+
+    def test_check_schedule_sanity_blocks_large_rate_drop(self):
+        existing_rates = [
+            {
+                "code": f"T{2000 + i}",
+                "modifiers": "",
+                "description": f"Service {i}",
+                "rate": 10.0,
+                "unitType": "15 min",
+                "effectiveStart": "07/01/2026",
+                "effectiveEnd": "",
+            }
+            for i in range(20)
+        ]
+        existing = _make_sample_payload(rates=existing_rates)
+        shrunk = _make_sample_payload(rates=existing_rates[:10])
+        with pytest.raises(ValueError, match="Anomalous rate count drop"):
+            check_schedule_sanity(existing, shrunk)
+
+        # Normal minor drop within threshold passes.
+        slightly_smaller = _make_sample_payload(rates=existing_rates[:18])
+        check_schedule_sanity(existing, slightly_smaller)
+
+    def test_docs_index_html_has_csp_and_no_inline_script_or_style(self):
+        html = (DOCS_DIR / "index.html").read_text(encoding="utf-8")
+        assert 'http-equiv="Content-Security-Policy"' in html
+        assert "script-src 'self'" in html
+        assert "style-src 'self'" in html
+        assert 'name="referrer" content="no-referrer"' in html
+        assert "<style>" not in html
+        assert "<script>" not in html
