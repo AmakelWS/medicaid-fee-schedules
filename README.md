@@ -6,8 +6,9 @@ Lightweight, multi-state public repository that automatically fetches official s
 
 Once GitHub Pages is enabled from the `main` branch (`/docs` folder):
 
-- **Index:** `https://<username>.github.io/medicaid-fee-schedules/index.json`
-- **DC DDS IDD Waiver:** `https://<username>.github.io/medicaid-fee-schedules/fee-schedules/dc.json`
+- **Human-friendly viewer:** `https://<username>.github.io/medicaid-fee-schedules/` (and `?state=DC` to search DC rates)
+- **Raw Index JSON (for clients):** `https://<username>.github.io/medicaid-fee-schedules/index.json`
+- **Raw DC DDS IDD Waiver JSON (for clients):** `https://<username>.github.io/medicaid-fee-schedules/fee-schedules/dc.json`
 
 GitHub Pages serves these static JSON files with automatic `ETag` and CORS headers, so clients can use conditional `If-None-Match` requests.
 

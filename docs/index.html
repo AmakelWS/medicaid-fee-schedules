@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medicaid Fee Schedules</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --badge-bg: #eef2ff;
+      --badge-text: #3730a3;
+      --green-bg: #ecfdf5;
+      --green-text: #065f46;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --radius: 10px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-muted: #1e293b;
+        --border: #273449;
+        --text: #f1f5f9;
+        --text-muted: #94a3b8;
+        --accent: #60a5fa;
+        --accent-hover: #93c5fd;
+        --accent-soft: #172554;
+        --badge-bg: #1e293b;
+        --badge-text: #93c5fd;
+        --green-bg: #064e3b;
+        --green-text: #a7f3d0;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    header {
+      margin-bottom: 24px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 6px 0 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .header-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .btn:hover {
+      background: var(--surface-muted);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Index cards */
+    .state-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .state-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+    }
+
+    .card-program {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .card-meta {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    /* Controls bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .search-input {
+      flex: 1 1 260px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .select-input {
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.875rem;
+    }
+
+    .segmented {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .segmented button.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .result-count {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    /* Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--surface-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    th.sortable {
+      cursor: pointer;
+    }
+
+    th.sortable:hover {
+      color: var(--text);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: var(--surface-muted);
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 600;
+    }
+
+    .code-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.85rem;
+    }
+
+    .mod-badge {
+      display: inline-block;
+      padding: 2px 6px;
+      margin: 0 4px 2px 0;
+      border-radius: 5px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 0.8rem;
+    }
+
+    .rate-cell {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .current-tag {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--green-bg);
+      color: var(--green-text);
+      margin-left: 4px;
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    .empty-state, .error-state {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .error-state {
+      color: #dc2626;
+    }
+
+    footer {
+      margin-top: 36px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="app">
+    <div class="empty-state">Loading fee schedules…</div>
+  </div>
+
+  <script>
+    const app = document.getElementById("app");
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatDateTime(iso) {
+      if (!iso) return "—";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return iso;
+      return d.toLocaleString(undefined, {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        hour: "numeric",
+        minute: "2-digit",
+      });
+    }
+
+    function formatRate(val) {
+      return "$" + Number(val).toLocaleString(undefined, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+    }
+
+    function renderModifiers(modifiers) {
+      if (!modifiers) return '<span style="color:var(--text-muted)">—</span>';
+      return modifiers
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((m) => `<span class="mono mod-badge">${escapeHtml(m)}</span>`)
+        .join("");
+    }
+
+    async function loadJson(path) {
+      const resp = await fetch(path);
+      if (!resp.ok) {
+        throw new Error(`Failed to load ${path} (HTTP ${resp.status})`);
+      }
+      return resp.json();
+    }
+
+    async function renderIndex() {
+      document.title = "Medicaid Fee Schedules";
+      const index = await loadJson("./index.json");
+      const states = Object.values(index.states || {});
+
+      const cardsHtml = states.length
+        ? states
+            .map((s) => `
+              <article class="card">
+                <div class="card-top">
+                  <span class="state-pill">${escapeHtml(s.state)}</span>
+                  <span style="font-size:0.85rem;color:var(--text-muted)">${Number(s.rateCount).toLocaleString()} rate entries</span>
+                </div>
+                <h2 class="card-program">${escapeHtml(s.program)}</h2>
+                <div class="card-meta">
+                  <div><strong>Source file:</strong> ${escapeHtml(s.sourceFile)}</div>
+                  <div><strong>Last updated:</strong> ${escapeHtml(formatDateTime(s.lastUpdated))}</div>
+                </div>
+                <div class="card-actions">
+                  <a class="btn btn-primary" href="?state=${encodeURIComponent(s.state)}">Search Rates</a>
+                  <a class="btn" href="./${escapeHtml(s.path)}" target="_blank" rel="noopener">Raw JSON</a>
+                  <a class="btn" href="${escapeHtml(s.sourceUrl)}" target="_blank" rel="noopener">Official Source ↗</a>
+                </div>
+              </article>
+            `)
+            .join("")
+        : `<div class="empty-state">No states configured yet.</div>`;
+
+      app.innerHTML = `
+        <header>
+          <div class="title-row">
+            <h1>Medicaid Fee Schedules</h1>
+            <a class="btn" href="./index.json" target="_blank" rel="noopener">Raw index.json</a>
+          </div>
+          <p class="subtitle">
+            Automated, normalized state Medicaid waiver fee schedules. Browse and search below, or consume the static JSON directly.
+          </p>
+        </header>
+        <section class="state-grid">${cardsHtml}</section>
+        <footer>
+          <span>Index updated: ${escapeHtml(formatDateTime(index.updatedAt))}</span>
+          <span>Read-only public rate data · Zero PHI</span>
+        </footer>
+      `;
+    }
+
+    async function renderState(stateCode) {
+      const index = await loadJson("./index.json");
+      const entry = index.states && index.states[stateCode.toUpperCase()];
+      if (!entry) {
+        app.innerHTML = `
+          <a class="back-link" href="./">← Back to all states</a>
+          <div class="error-state">State "${escapeHtml(stateCode)}" was not found in index.json.</div>
+        `;
+        return;
+      }
+
+      const schedule = await loadJson(`./${entry.path}`);
+      document.title = `${schedule.state} ${schedule.program} — Medicaid Fee Schedules`;
+
+      const allRates = schedule.rates || [];
+      const currentCount = allRates.filter((r) => !r.effectiveEnd).length;
+      const units = Array.from(new Set(allRates.map((r) => r.unitType))).sort();
+
+      const params = new URLSearchParams(window.location.search);
+      let query = params.get("q") || "";
+      let mode = params.get("period") === "all" ? "all" : "current";
+      let selectedUnit = "";
+      let sortField = "code";
+      let sortDir = 1;
+
+      app.innerHTML = `
+        <header>
+          <a class="back-link" href="./">← Back to all states</a>
+          <div class="title-row">
+            <h1>${escapeHtml(schedule.state)} — ${escapeHtml(schedule.program)}</h1>
+            <div class="header-links" style="margin-top:0">
+              <a class="btn" href="./${escapeHtml(entry.path)}" target="_blank" rel="noopener">Raw JSON</a>
+              <a class="btn" href="${escapeHtml(schedule.sourceUrl)}" target="_blank" rel="noopener">Official Source ↗</a>
+            </div>
+          </div>
+          <div class="meta-strip">
+            <span><strong>Source file:</strong> ${escapeHtml(schedule.sourceFile)}</span>
+            <span><strong>Updated:</strong> ${escapeHtml(formatDateTime(schedule.updatedAt))}</span>
+          </div>
+        </header>
+
+        <div class="controls">
+          <input
+            id="searchInput"
+            class="search-input"
+            type="search"
+            placeholder="Search by code (e.g. T2021), modifier (e.g. U4 GT), or description…"
+            value="${escapeHtml(query)}"
+            autocomplete="off"
+          >
+          <select id="unitSelect" class="select-input" aria-label="Filter by billable unit">
+            <option value="">All units</option>
+            ${units.map((u) => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join("")}
+          </select>
+          <div class="segmented" role="group" aria-label="Effective period filter">
+            <button id="btnCurrent" type="button" class="${mode === "current" ? "active" : ""}">
+              Current (${currentCount})
+            </button>
+            <button id="btnAll" type="button" class="${mode === "all" ? "active" : ""}">
+              All (${allRates.length})
+            </button>
+          </div>
+        </div>
+
+        <div class="result-count" id="resultCount"></div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th class="sortable" data-sort="code">Code</th>
+                <th>Modifiers</th>
+                <th class="sortable" data-sort="description">Description</th>
+                <th class="sortable" data-sort="rate" style="text-align:right">Rate</th>
+                <th>Unit</th>
+                <th class="sortable" data-sort="effectiveStart">Effective Dates</th>
+              </tr>
+            </thead>
+            <tbody id="ratesBody"></tbody>
+          </table>
+        </div>
+
+        <footer>
+          <a href="./">← Back to all states</a>
+          <span>JSON endpoint: <a href="./${escapeHtml(entry.path)}">${escapeHtml(entry.path)}</a></span>
+        </footer>
+      `;
+
+      const searchInput = document.getElementById("searchInput");
+      const unitSelect = document.getElementById("unitSelect");
+      const btnCurrent = document.getElementById("btnCurrent");
+      const btnAll = document.getElementById("btnAll");
+      const resultCount = document.getElementById("resultCount");
+      const ratesBody = document.getElementById("ratesBody");
+
+      function syncUrl() {
+        const next = new URLSearchParams();
+        next.set("state", schedule.state);
+        if (query.trim()) next.set("q", query.trim());
+        if (mode === "all") next.set("period", "all");
+        history.replaceState(null, "", `?${next.toString()}`);
+      }
+
+      function renderRows() {
+        const tokens = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+
+        const filtered = allRates.filter((r) => {
+          if (mode === "current" && r.effectiveEnd) return false;
+          if (selectedUnit && r.unitType !== selectedUnit) return false;
+          if (tokens.length) {
+            const haystack = `${r.code} ${r.modifiers} ${r.description} ${r.unitType}`.toLowerCase();
+            if (!tokens.every((t) => haystack.includes(t))) return false;
+          }
+          return true;
+        });
+
+        filtered.sort((a, b) => {
+          let cmp = 0;
+          if (sortField === "rate") {
+            cmp = a.rate - b.rate;
+          } else {
+            cmp = String(a[sortField] || "").localeCompare(String(b[sortField] || ""));
+          }
+          if (cmp === 0) {
+            cmp = a.code.localeCompare(b.code)
+              || a.modifiers.localeCompare(b.modifiers)
+              || a.effectiveStart.localeCompare(b.effectiveStart);
+          }
+          return cmp * sortDir;
+        });
+
+        resultCount.textContent = `Showing ${filtered.length.toLocaleString()} of ${allRates.length.toLocaleString()} rate entries`;
+
+        if (!filtered.length) {
+          ratesBody.innerHTML = `<tr><td colspan="6" class="empty-state">No matching rates found.</td></tr>`;
+          return;
+        }
+
+        ratesBody.innerHTML = filtered
+          .map((r) => {
+            const effText = r.effectiveEnd
+              ? `${escapeHtml(r.effectiveStart)} – ${escapeHtml(r.effectiveEnd)}`
+              : `${escapeHtml(r.effectiveStart)} <span class="current-tag">Current</span>`;
+            return `
+              <tr>
+                <td class="nowrap"><span class="mono code-badge">${escapeHtml(r.code)}</span></td>
+                <td class="nowrap">${renderModifiers(r.modifiers)}</td>
+                <td>${escapeHtml(r.description)}</td>
+                <td class="rate-cell">${formatRate(r.rate)}</td>
+                <td class="nowrap">${escapeHtml(r.unitType)}</td>
+                <td class="nowrap">${effText}</td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      searchInput.addEventListener("input", () => {
+        query = searchInput.value;
+        syncUrl();
+        renderRows();
+      });
+
+      unitSelect.addEventListener("change", () => {
+        selectedUnit = unitSelect.value;
+        renderRows();
+      });
+
+      btnCurrent.addEventListener("click", () => {
+        mode = "current";
+        btnCurrent.classList.add("active");
+        btnAll.classList.remove("active");
+        syncUrl();
+        renderRows();
+      });
+
+      btnAll.addEventListener("click", () => {
+        mode = "all";
+        btnAll.classList.add("active");
+        btnCurrent.classList.remove("active");
+        syncUrl();
+        renderRows();
+      });
+
+      document.querySelectorAll("th.sortable").forEach((th) => {
+        th.addEventListener("click", () => {
+          const field = th.dataset.sort;
+          if (sortField === field) {
+            sortDir *= -1;
+          } else {
+            sortField = field;
+            sortDir = 1;
+          }
+          renderRows();
+        });
+      });
+
+      renderRows();
+      searchInput.focus();
+    }
+
+    async function init() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const state = params.get("state");
+        if (state) {
+          await renderState(state);
+        } else {
+          await renderIndex();
+        }
+      } catch (err) {
+        app.innerHTML = `<div class="error-state">${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
