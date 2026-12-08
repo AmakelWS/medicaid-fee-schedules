@@ -3,14 +3,21 @@
 from __future__ import annotations
 
 import io
+import json
+import shutil
+import subprocess
+import zipfile
 from datetime import date
 
 import openpyxl
 import pytest
+from cryptography.hazmat.primitives import serialization
+from cryptography.hazmat.primitives.asymmetric import ec
 
 from scripts.common import (
     DOCS_DIR,
     DiffResult,
+    build_signing_message,
     check_schedule_sanity,
     compute_content_hash,
     compute_schedule_diff,
@@ -21,12 +28,14 @@ from scripts.common import (
     normalize_unit_type,
     parse_date_from_header,
     parse_procedure_code_and_modifiers,
+    sign_schedule_payload,
     sort_rates,
     validate_https_url,
     validate_schedule,
+    verify_schedule_signature,
 )
 from scripts.run_all import build_commit_message
-from scripts.states.dc import find_latest_excel_link, parse_dc_workbook
+from scripts.states.dc import _validate_xlsx_zip, find_latest_excel_link, parse_dc_workbook
 
 
 def _make_sample_payload(rates=None, source_file="sample.xlsx", updated_at="2026-12-04T12:00:00Z"):
@@ -540,6 +549,33 @@ class TestSecurityGuardrails:
         slightly_smaller = _make_sample_payload(rates=existing_rates[:18])
         check_schedule_sanity(existing, slightly_smaller)
 
+    def test_check_schedule_sanity_blocks_implausible_rate(self):
+        extreme = _make_sample_payload()
+        extreme["rates"][0]["rate"] = 250000.0
+        extreme["contentHash"] = compute_content_hash(extreme["rates"])
+        with pytest.raises(ValueError, match="Anomalous rate value"):
+            check_schedule_sanity(None, extreme)
+
+    def test_validate_xlsx_zip_blocks_zip_bomb_and_excess_entries(self):
+        # Oversized uncompressed member
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            zf.writestr("xl/sheet1.xml", b"A" * 2048)
+        with pytest.raises(ValueError, match="uncompressed size"):
+            _validate_xlsx_zip(buf.getvalue(), max_uncompressed_bytes=1024)
+
+        # Too many entries
+        buf2 = io.BytesIO()
+        with zipfile.ZipFile(buf2, "w") as zf:
+            for i in range(5):
+                zf.writestr(f"f{i}.xml", b"x")
+        with pytest.raises(ValueError, match="too many entries"):
+            _validate_xlsx_zip(buf2.getvalue(), max_entries=3)
+
+        # Corrupt / non-ZIP bytes
+        with pytest.raises(ValueError, match="Invalid XLSX archive"):
+            _validate_xlsx_zip(b"not a zip file")
+
     def test_docs_index_html_has_csp_and_no_inline_script_or_style(self):
         html = (DOCS_DIR / "index.html").read_text(encoding="utf-8")
         assert 'http-equiv="Content-Security-Policy"' in html
@@ -548,3 +584,142 @@ class TestSecurityGuardrails:
         assert 'name="referrer" content="no-referrer"' in html
         assert "<style>" not in html
         assert "<script>" not in html
+
+
+class TestPayloadSigning:
+    @staticmethod
+    def _generate_p256_pem_pair() -> tuple[str, str]:
+        priv = ec.generate_private_key(ec.SECP256R1())
+        priv_pem = priv.private_bytes(
+            encoding=serialization.Encoding.PEM,
+            format=serialization.PrivateFormat.PKCS8,
+            encryption_algorithm=serialization.NoEncryption(),
+        ).decode("utf-8")
+        pub_pem = priv.public_key().public_bytes(
+            encoding=serialization.Encoding.PEM,
+            format=serialization.PublicFormat.SubjectPublicKeyInfo,
+        ).decode("utf-8")
+        return priv_pem, pub_pem
+
+    def test_signing_message_matches_js_number_formatting(self):
+        payload = _make_sample_payload(
+            rates=[
+                {
+                    "code": "T2021",
+                    "modifiers": "U4",
+                    "description": "Day Habilitation",
+                    "rate": 5000.0,
+                    "unitType": "15 min",
+                    "effectiveStart": "07/01/2026",
+                    "effectiveEnd": "",
+                }
+            ]
+        )
+        msg = build_signing_message(payload)
+        assert '"rate":5000,' in msg
+        assert '"rate":5000.0' not in msg
+        assert msg.startswith("fee-schedule-v1|1|DC|2026-12-04T12:00:00Z|[")
+
+    def test_sign_and_verify_roundtrip_and_tamper_detection(self):
+        priv_pem, pub_pem = self._generate_p256_pem_pair()
+        payload = _make_sample_payload(
+            rates=[
+                {
+                    "code": "T2021",
+                    "modifiers": "U4",
+                    "description": "Day Habilitation",
+                    "rate": 7.46,
+                    "unitType": "15 min",
+                    "effectiveStart": "07/01/2026",
+                    "effectiveEnd": "",
+                },
+                {
+                    "code": "S5165",
+                    "modifiers": "",
+                    "description": "Environmental Accessibility",
+                    "rate": 5000.0,
+                    "unitType": "One Service",
+                    "effectiveStart": "07/01/2026",
+                    "effectiveEnd": "",
+                },
+            ]
+        )
+        payload["signature"] = sign_schedule_payload(payload, priv_pem)
+
+        assert verify_schedule_signature(payload, pub_pem) is True
+        assert verify_schedule_signature(payload, priv_pem) is True
+
+        # Tampering with a rate invalidates signature
+        tampered = dict(payload)
+        tampered["rates"] = [dict(payload["rates"][0], rate=9.99), payload["rates"][1]]
+        assert verify_schedule_signature(tampered, pub_pem) is False
+
+        # Missing or malformed signature returns False
+        unsigned = dict(payload)
+        unsigned.pop("signature")
+        assert verify_schedule_signature(unsigned, pub_pem) is False
+        assert verify_schedule_signature(dict(payload, signature="not-base64!!!"), pub_pem) is False
+
+    def test_commit_message_for_sign_only_change(self):
+        assert (
+            build_commit_message([("DC", DiffResult(True, 0, 0, 0, False), False)])
+            == "Sign DC fee schedule"
+        )
+
+    @pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+    def test_python_signature_verifies_in_node_crypto_extension_format(self):
+        """Cross-verify our Python IEEE-P1363 signature with the exact Node/Extension verifier."""
+        priv_pem, pub_pem = self._generate_p256_pem_pair()
+        payload = _make_sample_payload(
+            rates=[
+                {
+                    "code": "T2021",
+                    "modifiers": "U4",
+                    "description": "Day Habilitation (Tier 1)",
+                    "rate": 7.46,
+                    "unitType": "15 min",
+                    "effectiveStart": "07/01/2026",
+                    "effectiveEnd": "",
+                },
+                {
+                    "code": "S5165",
+                    "modifiers": "",
+                    "description": "Home Modification — Cap",
+                    "rate": 5000.0,
+                    "unitType": "One Service",
+                    "effectiveStart": "07/01/2026",
+                    "effectiveEnd": "",
+                },
+            ]
+        )
+        payload["signature"] = sign_schedule_payload(payload, priv_pem)
+
+        node_script = """
+        const crypto = require('node:crypto');
+        const { payload, pubPem } = JSON.parse(process.argv[1]);
+        const normalizedRates = (payload.rates || []).map((r) => ({
+          code: String(r.code || '').trim().toUpperCase(),
+          modifiers: typeof r.modifiers === 'string' ? r.modifiers.trim() : '',
+          description: typeof r.description === 'string' ? r.description.trim().slice(0, 500) : '',
+          rate: r.rate,
+          unitType: typeof r.unitType === 'string' ? r.unitType.trim().slice(0, 64) : '',
+          effectiveStart: typeof r.effectiveStart === 'string' ? r.effectiveStart.trim() : '',
+          effectiveEnd: typeof r.effectiveEnd === 'string' ? r.effectiveEnd.trim() : ''
+        }));
+        const msg = `fee-schedule-v1|${Number(payload.schemaVersion || 0)}|${String(payload.state || '').trim().toUpperCase()}|${String(payload.updatedAt || '').trim()}|${JSON.stringify(normalizedRates)}`;
+        const ok = crypto.verify(
+          'sha256',
+          Buffer.from(msg, 'utf8'),
+          { key: pubPem, dsaEncoding: 'ieee-p1363' },
+          Buffer.from(payload.signature, 'base64')
+        );
+        if (!ok) process.exit(2);
+        """
+        arg = json.dumps({"payload": payload, "pubPem": pub_pem})
+        result = subprocess.run(
+            ["node", "-e", node_script, arg],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert result.returncode == 0, f"Node verification failed: {result.stderr}"

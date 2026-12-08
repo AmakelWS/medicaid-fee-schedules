@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import importlib
+import os
 import sys
 from pathlib import Path
 from typing import Any
@@ -31,8 +32,10 @@ from scripts.common import (
     load_json_if_exists,
     load_sources,
     merge_historical_rates,
+    sign_schedule_payload,
     utc_now_iso,
     validate_schedule,
+    verify_schedule_signature,
     write_json,
 )
 
@@ -52,14 +55,18 @@ def build_commit_message(changes: list[tuple[str, DiffResult, bool]]) -> str:
         if diff.total_rate_changes > 0:
             noun = "rate change" if diff.total_rate_changes == 1 else "rate changes"
             return f"Update {state} fee schedule ({diff.total_rate_changes} {noun})"
-        return f"Update {state} fee schedule (source file updated)"
+        if diff.source_file_changed:
+            return f"Update {state} fee schedule (source file updated)"
+        return f"Sign {state} fee schedule"
 
     state_list = ", ".join(state for state, _, _ in changes)
     total = sum(diff.total_rate_changes for _, diff, _ in changes)
     if total > 0:
         noun = "rate change" if total == 1 else "rate changes"
         return f"Update {state_list} fee schedules ({total} {noun})"
-    return f"Update {state_list} fee schedules (source files updated)"
+    if any(diff.source_file_changed for _, diff, _ in changes):
+        return f"Update {state_list} fee schedules (source files updated)"
+    return f"Sign {state_list} fee schedules"
 
 
 def build_index_payload(
@@ -87,7 +94,13 @@ def run_all(
     dry_run: bool = False,
     commit_message_file: Path | None = None,
     allow_large_drop: bool = False,
+    signing_key: str | None = None,
 ) -> int:
+    effective_signing_key = (
+        signing_key
+        if signing_key is not None
+        else os.environ.get("FEE_SCHEDULE_SIGNING_KEY", "")
+    ).strip() or None
     sources = load_sources()
     all_states: dict[str, dict[str, Any]] = sources["states"]
 
@@ -149,16 +162,32 @@ def run_all(
         )
 
         if diff.changed:
+            if effective_signing_key:
+                candidate["signature"] = sign_schedule_payload(candidate, effective_signing_key)
             changed_states.append((state_code, diff, is_initial))
             action = "WOULD WRITE (dry-run)" if dry_run else "UPDATED"
+            signed_note = ", signed" if effective_signing_key else ""
             print(
                 f"  Status     : {action} "
                 f"(+{diff.added} / -{diff.removed} / ~{diff.modified}, "
-                f"sourceFileChanged={diff.source_file_changed})"
+                f"sourceFileChanged={diff.source_file_changed}{signed_note})"
             )
             if not dry_run:
                 write_json(output_path, candidate)
             effective_payload = candidate
+        elif effective_signing_key and existing is not None and not verify_schedule_signature(
+            existing, effective_signing_key
+        ):
+            signed_existing = dict(existing)
+            signed_existing["signature"] = sign_schedule_payload(
+                signed_existing, effective_signing_key
+            )
+            changed_states.append((state_code, DiffResult(True, 0, 0, 0, False), False))
+            action = "WOULD SIGN (dry-run)" if dry_run else "SIGNED"
+            print(f"  Status     : {action} (rates unchanged; signature added/refreshed)")
+            if not dry_run:
+                write_json(output_path, signed_existing)
+            effective_payload = signed_existing
         else:
             print("  Status     : UNCHANGED (no-op)")
             effective_payload = existing

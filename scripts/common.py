@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import calendar
 import hashlib
 import json
@@ -12,6 +13,14 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
+
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.primitives import hashes, serialization
+from cryptography.hazmat.primitives.asymmetric import ec
+from cryptography.hazmat.primitives.asymmetric.utils import (
+    decode_dss_signature,
+    encode_dss_signature,
+)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SOURCES_PATH = REPO_ROOT / "config" / "sources.json"
@@ -279,6 +288,112 @@ def compute_content_hash(rates: list[dict[str, Any]]) -> str:
     return hashlib.sha256(encoded).hexdigest()
 
 
+def _js_json_number(value: Any) -> Any:
+    """Format whole-number floats as ints to match JavaScript's JSON.stringify."""
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    return value
+
+
+def build_signing_message(payload: dict[str, Any]) -> str:
+    """Build the canonical signing string matching the Chrome Extension verifier.
+
+    Format:
+      fee-schedule-v1|<schemaVersion>|<STATE>|<updatedAt>|<JSON.stringify(normalizedRates)>
+    """
+    normalized_rates = []
+    for r in payload.get("rates") or []:
+        normalized_rates.append(
+            {
+                "code": str(r.get("code") or "").strip().upper(),
+                "modifiers": r["modifiers"].strip() if isinstance(r.get("modifiers"), str) else "",
+                "description": (
+                    r["description"].strip()[:500]
+                    if isinstance(r.get("description"), str)
+                    else ""
+                ),
+                "rate": _js_json_number(r.get("rate")),
+                "unitType": (
+                    r["unitType"].strip()[:64]
+                    if isinstance(r.get("unitType"), str)
+                    else ""
+                ),
+                "effectiveStart": (
+                    r["effectiveStart"].strip()
+                    if isinstance(r.get("effectiveStart"), str)
+                    else ""
+                ),
+                "effectiveEnd": (
+                    r["effectiveEnd"].strip()
+                    if isinstance(r.get("effectiveEnd"), str)
+                    else ""
+                ),
+            }
+        )
+
+    schema_version = int(payload.get("schemaVersion") or 0)
+    state = str(payload.get("state") or "").strip().upper()
+    updated_at = str(payload.get("updatedAt") or "").strip()
+    rates_json = json.dumps(normalized_rates, separators=(",", ":"), ensure_ascii=False)
+    return f"fee-schedule-v1|{schema_version}|{state}|{updated_at}|{rates_json}"
+
+
+def sign_schedule_payload(payload: dict[str, Any], private_key_pem: str) -> str:
+    """Sign a fee schedule payload with ECDSA-SHA256 in IEEE P1363 format (base64)."""
+    private_key = serialization.load_pem_private_key(
+        private_key_pem.encode("utf-8"),
+        password=None,
+    )
+    if not isinstance(private_key, ec.EllipticCurvePrivateKey):
+        raise ValueError("Signing key must be an ECDSA private key")
+
+    msg = build_signing_message(payload).encode("utf-8")
+    der_sig = private_key.sign(msg, ec.ECDSA(hashes.SHA256()))
+    r, s = decode_dss_signature(der_sig)
+    key_bytes = (private_key.curve.key_size + 7) // 8
+    p1363_sig = r.to_bytes(key_bytes, "big") + s.to_bytes(key_bytes, "big")
+    return base64.b64encode(p1363_sig).decode("ascii")
+
+
+def verify_schedule_signature(payload: dict[str, Any], key_pem: str) -> bool:
+    """Verify payload['signature'] using either a PEM public key or PEM private key."""
+    sig_b64 = payload.get("signature")
+    if not isinstance(sig_b64, str) or not sig_b64.strip():
+        return False
+
+    pem_bytes = key_pem.encode("utf-8")
+    try:
+        if b"PRIVATE KEY" in pem_bytes:
+            priv = serialization.load_pem_private_key(pem_bytes, password=None)
+            pub = priv.public_key()
+        else:
+            pub = serialization.load_pem_public_key(pem_bytes)
+    except Exception:
+        return False
+
+    if not isinstance(pub, ec.EllipticCurvePublicKey):
+        return False
+
+    try:
+        p1363_sig = base64.b64decode(sig_b64, validate=True)
+    except Exception:
+        return False
+
+    key_bytes = (pub.curve.key_size + 7) // 8
+    if len(p1363_sig) != key_bytes * 2:
+        return False
+
+    r = int.from_bytes(p1363_sig[:key_bytes], "big")
+    s = int.from_bytes(p1363_sig[key_bytes:], "big")
+    der_sig = encode_dss_signature(r, s)
+    msg = build_signing_message(payload).encode("utf-8")
+    try:
+        pub.verify(der_sig, msg, ec.ECDSA(hashes.SHA256()))
+        return True
+    except InvalidSignature:
+        return False
+
+
 def merge_historical_rates(
     existing_rates: list[dict[str, Any]] | None,
     new_rates: list[dict[str, Any]],
@@ -403,12 +518,25 @@ def validate_https_url(
     return url.strip()
 
 
+MAX_REASONABLE_RATE = 100_000.0
+
+
 def check_schedule_sanity(
     existing: dict[str, Any] | None,
     candidate: dict[str, Any],
     max_drop_ratio: float = 0.25,
+    max_rate: float = MAX_REASONABLE_RATE,
 ) -> None:
-    """Fail loudly if a candidate schedule drops an anomalous fraction of rates."""
+    """Fail loudly if a candidate schedule drops an anomalous fraction of rates
+    or contains an implausibly large rate value.
+    """
+    for idx, row in enumerate(candidate.get("rates", [])):
+        if float(row.get("rate", 0.0)) > max_rate:
+            raise ValueError(
+                f"Anomalous rate value in row {idx} ({row.get('code')}): "
+                f"{row.get('rate')} exceeds sanity cap {max_rate}"
+            )
+
     if not existing:
         return
     old_count = len(existing.get("rates", []))

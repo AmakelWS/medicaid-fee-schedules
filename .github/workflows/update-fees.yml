@@ -23,6 +23,7 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      pull-requests: write
 
     steps:
       - name: Checkout repository
@@ -35,7 +36,7 @@ jobs:
           cache: 'pip'
 
       - name: Install dependencies
-        run: python -m pip install -r requirements.txt
+        run: python -m pip install --require-hashes -r requirements.txt
 
       - name: Run unit tests
         run: pytest -q
@@ -43,6 +44,7 @@ jobs:
       - name: Fetch and convert fee schedules
         env:
           TARGET_STATE: ${{ github.event.inputs.state }}
+          FEE_SCHEDULE_SIGNING_KEY: ${{ secrets.FEE_SCHEDULE_SIGNING_KEY }}
         run: |
           if [ -n "$TARGET_STATE" ]; then
             python scripts/run_all.py --state "$TARGET_STATE" --commit-message-file /tmp/commit_msg.txt
@@ -50,17 +52,31 @@ jobs:
             python scripts/run_all.py --commit-message-file /tmp/commit_msg.txt
           fi
 
-      - name: Commit and push if changed
+      - name: Open or update pull request if changed
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           if [ -z "$(git status --porcelain docs/index.json docs/fee-schedules/)" ]; then
-            echo "No changes in docs JSON files; skipping commit."
+            echo "No changes in docs JSON files; skipping PR."
             exit 0
           fi
 
+          BRANCH="bot/update-fee-schedules"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
+          git checkout -B "$BRANCH"
           git add docs/index.json docs/fee-schedules/
           COMMIT_MSG="$(cat /tmp/commit_msg.txt)"
           git commit -m "$COMMIT_MSG"
-          git push
+          git push origin "$BRANCH" --force
+
+          DIFF_STAT="$(git diff --stat main..HEAD -- docs/index.json docs/fee-schedules/)"
+          PR_BODY="$(printf 'Automated Medicaid fee schedule update.\n\n```\n%s\n```\n\nReview the diff before merging to publish to GitHub Pages.' "$DIFF_STAT")"
+
+          EXISTING_PR="$(gh pr list --head "$BRANCH" --base main --state open --json number --jq '.[0].number')"
+          if [ -n "$EXISTING_PR" ]; then
+            gh pr edit "$EXISTING_PR" --title "$COMMIT_MSG" --body "$PR_BODY"
+          else
+            gh pr create --base main --head "$BRANCH" --title "$COMMIT_MSG" --body "$PR_BODY"
+          fi

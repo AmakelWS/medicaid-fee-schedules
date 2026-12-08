@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import io
 import re
+import zipfile
 from datetime import date, timedelta
 from pathlib import Path
 from typing import Any
@@ -36,9 +37,34 @@ from scripts.common import (
 )
 
 REQUEST_TIMEOUT_SECONDS = 30
-MAX_DOWNLOAD_BYTES = 20 * 1024 * 1024  # 20 MB cap against oversized/malicious files
+MAX_DOWNLOAD_BYTES = 20 * 1024 * 1024  # 20 MB cap on compressed download
+MAX_XLSX_UNCOMPRESSED_BYTES = 100 * 1024 * 1024  # 100 MB cap on decompressed ZIP members
+MAX_XLSX_ZIP_ENTRIES = 1000
 ALLOWED_DC_HOSTS = ("dc.gov",)
 _EXCEL_EXT_RE = re.compile(r"\.xlsx?(?:$|\?)", re.IGNORECASE)
+
+
+def _validate_xlsx_zip(
+    excel_bytes: bytes,
+    max_uncompressed_bytes: int = MAX_XLSX_UNCOMPRESSED_BYTES,
+    max_entries: int = MAX_XLSX_ZIP_ENTRIES,
+) -> None:
+    """Guard against ZIP bombs in .xlsx archives before passing to openpyxl."""
+    try:
+        with zipfile.ZipFile(io.BytesIO(excel_bytes)) as zf:
+            infos = zf.infolist()
+            if len(infos) > max_entries:
+                raise ValueError(
+                    f"XLSX archive has too many entries ({len(infos)} > {max_entries})"
+                )
+            total_uncompressed = sum(info.file_size for info in infos)
+            if total_uncompressed > max_uncompressed_bytes:
+                raise ValueError(
+                    f"XLSX uncompressed size ({total_uncompressed} bytes) exceeds "
+                    f"limit ({max_uncompressed_bytes} bytes)"
+                )
+    except zipfile.BadZipFile as exc:
+        raise ValueError("Invalid XLSX archive (not a valid ZIP file)") from exc
 
 
 def _safe_download(
@@ -137,6 +163,7 @@ def _read_excel_sheets(excel_bytes: bytes, filename: str) -> list[tuple[str, lis
             sheets.append((sheet.name, rows))
         return sheets
 
+    _validate_xlsx_zip(excel_bytes)
     wb = openpyxl.load_workbook(io.BytesIO(excel_bytes), data_only=True, read_only=True)
     try:
         sheets = []
