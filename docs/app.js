@@ -2,6 +2,22 @@
 
 const app = document.getElementById("app");
 const SAFE_SCHEDULE_PATH_RE = /^fee-schedules\/[a-z0-9_-]+\.json$/i;
+const MAIN_SITE_URL = "https://siloclaim.com";
+const MAIN_SITE_LABEL = "SiloClaim.com";
+
+function renderBrandBar() {
+  return `
+    <nav class="brand-bar" aria-label="Brand navigation">
+      <a class="brand-link" href="./">
+        <img class="brand-logo" src="./logo.png" alt="SiloClaim logo" width="32" height="32">
+        <span class="brand-name">SiloClaim</span>
+      </a>
+      <a class="site-link" href="${escapeHtml(MAIN_SITE_URL)}" target="_blank" rel="noopener noreferrer">
+        ${escapeHtml(MAIN_SITE_LABEL)} ↗
+      </a>
+    </nav>
+  `;
+}
 
 function escapeHtml(str) {
   return String(str ?? "")
@@ -65,7 +81,7 @@ async function loadJson(path) {
 }
 
 async function renderIndex() {
-  document.title = "Medicaid Fee Schedules";
+  document.title = "SiloClaim — Medicaid Fee Schedules";
   const index = await loadJson("./index.json");
   const states = index && typeof index.states === "object" && index.states
     ? Object.values(index.states)
@@ -99,6 +115,7 @@ async function renderIndex() {
     : `<div class="empty-state">No states configured yet.</div>`;
 
   app.innerHTML = `
+    ${renderBrandBar()}
     <header>
       <div class="title-row">
         <h1>Medicaid Fee Schedules</h1>
@@ -123,6 +140,7 @@ async function renderState(stateCode) {
   const entry = Object.hasOwn(statesMap, key) ? statesMap[key] : null;
   if (!entry) {
     app.innerHTML = `
+      ${renderBrandBar()}
       <a class="back-link" href="./">← Back to all states</a>
       <div class="error-state">State "${escapeHtml(stateCode)}" was not found in index.json.</div>
     `;
@@ -135,7 +153,7 @@ async function renderState(stateCode) {
   }
 
   const schedule = await loadJson(`./${safePath}`);
-  document.title = `${schedule.state} ${schedule.program} — Medicaid Fee Schedules`;
+  document.title = `${schedule.state} ${schedule.program} — SiloClaim`;
 
   const safeSource = safeHttpsUrl(schedule.sourceUrl);
   const allRates = Array.isArray(schedule.rates) ? schedule.rates : [];
@@ -150,6 +168,7 @@ async function renderState(stateCode) {
   let sortDir = 1;
 
   app.innerHTML = `
+    ${renderBrandBar()}
     <header>
       <a class="back-link" href="./">← Back to all states</a>
       <div class="title-row">

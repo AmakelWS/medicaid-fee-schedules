@@ -1,37 +1,39 @@
 :root {
-  --bg: #f8fafc;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-muted: #f1f5f9;
-  --border: #e2e8f0;
-  --text: #0f172a;
-  --text-muted: #475569;
-  --accent: #2563eb;
-  --accent-hover: #1d4ed8;
-  --accent-soft: #eff6ff;
-  --badge-bg: #eef2ff;
-  --badge-text: #3730a3;
+  --surface-muted: #f4f7fa;
+  --border: #dce4ee;
+  --text: #0a0a0a;
+  --text-muted: #334155;
+  --navy: #0b1f3a;
+  --accent: #006494;
+  --accent-hover: #0b1f3a;
+  --accent-soft: #e6f2f8;
+  --badge-bg: #e6f2f8;
+  --badge-text: #0b1f3a;
   --green-bg: #ecfdf5;
   --green-text: #065f46;
-  --shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow: 0 1px 3px rgba(11, 31, 58, 0.06);
   --radius: 10px;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0b1120;
-    --surface: #111827;
-    --surface-muted: #1e293b;
-    --border: #273449;
-    --text: #f1f5f9;
-    --text-muted: #94a3b8;
-    --accent: #60a5fa;
-    --accent-hover: #93c5fd;
-    --accent-soft: #172554;
-    --badge-bg: #1e293b;
-    --badge-text: #93c5fd;
+    --bg: #07111f;
+    --surface: #0b192c;
+    --surface-muted: #112540;
+    --border: #1e3a5f;
+    --text: #ffffff;
+    --text-muted: #9fb3c8;
+    --navy: #ffffff;
+    --accent: #38a3d8;
+    --accent-hover: #6cc2ec;
+    --accent-soft: #0f2c4c;
+    --badge-bg: #112540;
+    --badge-text: #7dd3fc;
     --green-bg: #064e3b;
     --green-text: #a7f3d0;
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
   }
 }
 
@@ -55,6 +57,49 @@ body {
 
 header {
   margin-bottom: 24px;
+}
+
+.brand-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--navy);
+}
+
+.brand-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  display: block;
+}
+
+.brand-name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.site-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.site-link:hover {
+  color: var(--accent-hover);
+  text-decoration: underline;
 }
 
 .back-link {
@@ -84,6 +129,7 @@ h1 {
   margin: 0;
   font-size: 1.65rem;
   letter-spacing: -0.02em;
+  color: var(--navy);
 }
 
 .subtitle {
