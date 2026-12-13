@@ -181,7 +181,6 @@ async function renderState(stateCode) {
       <div class="meta-strip">
         <span><strong>Source file:</strong> ${escapeHtml(schedule.sourceFile)}</span>
         <span><strong>Updated:</strong> ${escapeHtml(formatDateTime(schedule.updatedAt))}</span>
-        ${schedule.contentHash ? `<span><strong>Hash:</strong> <code class="mono">${escapeHtml(String(schedule.contentHash).slice(0, 12))}</code></span>` : ""}
       </div>
     </header>
 
